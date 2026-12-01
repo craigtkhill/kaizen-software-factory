@@ -13,13 +13,17 @@ def ask_user(question: str, aliases: dict[str, str] | None = None) -> str:
     return (aliases or {}).get(reply, reply)
 
 
-def run_skill(name: str) -> None:
-    agent.run(f"{load_skill(name)}\n\nRun the skill." + (" Do not ask the user. Decide yourself." if yolo else ""))
+def run_skill(name: str, context: str = "") -> None:
+    agent.run(f"{load_skill(name)}\n\nRun the skill. {context}" + (" Do not ask the user. Decide yourself." if yolo else ""))
 
 
 def check_if(statement: str) -> bool:
     reply = agent.run(f"Only check, change nothing. Is this true: {statement}? Reply true or false.")
     return reply.strip().lower() == "true"
+
+
+def assign_commit_type(requirement: str) -> str:
+    return agent.run(f"Do not ask the user. Reply with only the conventional commit type (feat, fix, perf, refactor, test, docs, style, chore, ci, or build) for this requirement: {requirement}").strip()
 
 
 work = ask_user("Is this development or a new skill? (d/s)", {"d": "development", "s": "skill"})
@@ -30,8 +34,6 @@ else:
     stage = ask_user("Is this a prototype or a full feature? (p/f)", {"p": "prototype", "f": "full"})
 
     kind = ask_user("Is this an engineering feature or a data feature? (e/d)", {"e": "engineering", "d": "data"})
-
-    commit_type = ask_user("What type of change is this? (feat, fix, perf, refactor, or another type)")
 
     requirements = []
 
@@ -59,6 +61,8 @@ else:
             run_skill("acceptance-test")
 
         for requirement in requirements:
+            commit_type = assign_commit_type(requirement)
+
             run_skill("specifying-requirements")
 
             run_skill("test-driven-development")
@@ -72,7 +76,7 @@ else:
 
             run_skill("pre-commit-hooks")
 
-            run_skill("write-commit-message")
+            run_skill("write-commit-message", f"The commit type is {commit_type}.")
 
         if kind == "data":
             run_skill("evaluation")

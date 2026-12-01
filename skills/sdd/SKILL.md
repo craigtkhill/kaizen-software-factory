@@ -9,11 +9,12 @@ The workflow is defined as code in [workflow.py](workflow.py).
 
 Ask every `ask_user` in `workflow.py` before the first `run_skill`, on every path.
 
-1. In one prompt with the AskUserQuestion tool, ask the development-or-skill, prototype-or-full, engineering-or-data, and change type questions. Offer `feat`, `fix`, `perf`, and `refactor` as the change type options. The user types `test`, `docs`, `style`, `chore`, `ci`, or `build` through Other.
+1. In one prompt with the AskUserQuestion tool, ask the development-or-skill, prototype-or-full, and engineering-or-data questions.
 2. Then ask "What do you want to build? Answer as: I want X so that I can Y. Type done when finished." as a plain chat message. Do not use the AskUserQuestion tool. Wait for the reply. Repeat until the user answers `done`.
    - The user writes each requirement, one `I want X so that I can Y.` per reply. If a reply does not follow this form, ask the user to write it again in this form. Do not write, reword, or suggest it.
 
-- Ask the engineering-or-data and change type questions every time, even for a prototype.
+- Ask the engineering-or-data question every time, even for a prototype.
+- Never ask for the change type. Assign the right one to each requirement yourself, and use it for the commit of that requirement.
 - No `run_skill` runs until both steps are done.
 
 ## Yolo mode
