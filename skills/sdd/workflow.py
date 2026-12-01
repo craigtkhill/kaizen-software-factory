@@ -22,6 +22,13 @@ def check_if(statement: str) -> bool:
     return reply.strip().lower() == "true"
 
 
+def clarify(requirement: str) -> str:
+    while not yolo and not check_if(f"the what and the why of this requirement are clear enough to build it without a guess: {requirement}"):
+        question = agent.run(f"Change nothing. Reply with one question for the user about a gap in the what or the why of this requirement. Do not suggest an answer: {requirement}")
+        requirement += f"\n{question}\n{ask_user(question)}"
+    return requirement
+
+
 def assign_commit_type(requirement: str) -> str:
     return agent.run(f"Do not ask the user. Reply with only the conventional commit type (feat, fix, perf, refactor, test, docs, style, chore, ci, or build) for this requirement: {requirement}").strip()
 
@@ -38,7 +45,7 @@ else:
     requirements = []
 
     while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
-        requirements.append(requirement)
+        requirements.append(clarify(requirement))
 
     if not check_if("all dependencies are installed"):
         run_skill("install-dependencies")
