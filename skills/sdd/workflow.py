@@ -35,7 +35,7 @@ else:
 
     requirements = []
 
-    while (requirement := ask_user("What do you want to build? Type done when finished.")) != "done":
+    while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
         requirements.append(requirement)
 
     if not check_if("all dependencies are installed"):
