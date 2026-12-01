@@ -127,7 +127,8 @@ fn test_should_expected_behavior() {
 }
 ```
 
-- Only add examples when the test name alone leaves a case open to interpretation (e.g. boundary values, edge cases)
+- When the user confirmed an example for the requirement, that example is the test: use its exact values
+- Otherwise, only add examples when the test name alone leaves a case open to interpretation (e.g. boundary values, edge cases)
 - Each example is a concrete case, not a restatement of the name
 - Keep inputs and outputs flat — no nested implementation objects
 - Not every requirement needs examples; skip them when the name is already unambiguous

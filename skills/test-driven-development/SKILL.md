@@ -90,6 +90,7 @@ After all tests pass, continue with next requirements and repeat the cycle.
 
 ### Rule 1: The Tests Are the Spec
 - ✅ DO start from an `#[ignore = "to-implement"]` stub and remove `#[ignore]` when you write the test
+- ✅ DO turn a user-confirmed example into the test, with its exact values: given = setup, when = the call, then = the assertion
 - ✅ DO keep test names accurate; renaming a test changes the spec
 - No markers to update: passing = done, ignored = not built
 
