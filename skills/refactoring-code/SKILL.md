@@ -1,6 +1,6 @@
 ---
 name: refactoring-code
-description: Use during REFACTOR phase of TDD (after GREEN), when logic is duplicated, or when locality of behavior is violated. Defines search-first workflow, duplication detection, locality principles, and safe refactoring practices.
+description: Use during REFACTOR phase of TDD (after GREEN), when logic is duplicated, or when locality of behavior is violated. Defines search-first workflow, duplication detection, locality, separation of concerns, cohesion, modularity, and safe refactoring practices.
 ---
 
 # Refactoring Code Skill
@@ -64,7 +64,23 @@ Duplicated logic is not just a style concern — it is a correctness risk. When 
 - When a helper is only used in one place, keep it local to that place
 - When splitting a file, keep tightly coupled concepts in the same module
 
-### 4. Strip AI-Added Comments
+### 4. Separation of Concerns, Cohesion, and Modularity
+
+Each unit (function, type, module) has one reason to change.
+
+- **Separation of concerns:** Keep distinct concerns apart (I/O, business rules, presentation, persistence). Split a unit that mixes them.
+- **Cohesion and coherence:** Everything in a unit serves one purpose, and its name describes it. Move out code that does not belong. Merge pieces that only make sense together.
+- **Modularity:** Modules expose a small interface and hide their internals. A module can be swapped or tested alone. Remove circular dependencies and reaching into another module's internals.
+
+**Violations to watch for:**
+- A function that parses, validates, and writes to storage
+- A module named `utils` or `helpers` that holds unrelated code
+- A change in one module that forces edits in many others
+- A module that cannot be tested without its neighbours
+
+These balance against locality of behavior: split by concern, but keep code that changes together in the same module.
+
+### 5. Strip AI-Added Comments
 
 Remove any comment that an AI agent added, unless one of these is true:
 
@@ -156,6 +172,7 @@ After refactoring:
 - [ ] Variable and function names are descriptive (no single-letter or abbreviated names)
 - [ ] Duplication is reduced or eliminated
 - [ ] Locality of behavior is improved or preserved
+- [ ] Concerns are separated, units are cohesive, modules are loosely coupled
 - [ ] Performance is not degraded
 - [ ] Documentation is updated
 - [ ] AI-added comments are stripped (kept only if pre-existing or an update to a pre-existing comment)
@@ -219,6 +236,7 @@ After refactoring:
 - [ ] Code is more maintainable
 - [ ] Duplication reduced or eliminated
 - [ ] Locality of behavior preserved or improved
+- [ ] Separation of concerns, cohesion, and modularity preserved or improved
 - [ ] Documentation updated
 - [ ] No performance regression
 
