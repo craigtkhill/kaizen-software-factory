@@ -18,6 +18,7 @@ Only when the repo shows no clear language pattern, use this as a starting sugge
 ## Rules
 
 - The `write-code` skill runs next. This skill runs before it.
+- For web development, use Google's `modern-web-guidance` skill (install: `npx modern-web-guidance@latest install`).
 
 ## Skip
 

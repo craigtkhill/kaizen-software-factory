@@ -26,6 +26,7 @@ Then run ALL tests in the project to verify nothing broke.
 - Don't over-engineer solutions
 - Prefer simple over clever
 - Reuse existing infrastructure where possible
+- For web development, use Google's `modern-web-guidance` skill (install: `npx modern-web-guidance@latest install`).
 
 ## Common Mistakes to Avoid
 

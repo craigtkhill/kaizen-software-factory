@@ -61,3 +61,5 @@ Development workflow skills are available to guide common tasks:
 - **`pre-commit-hooks`**: Use when running pre-commit hooks manually. This project uses `prek`, not `pre-commit`. Defines correct commands for running hooks.
 
 - **`error-handling`**: Use when writing, reviewing, or refactoring a try/except (or edge-case branch). Defines when to add a handler, when to remove one, and how to justify keeping it.
+
+- **`modern-web-guidance`** (Google, external): Use for any web development. Install with `npx modern-web-guidance@latest install`.
