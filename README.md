@@ -48,6 +48,6 @@ Choose your agent harness and follow the installation guide:
 ### Install as Claude Code Plugin
 
 ```bash
-/plugin marketplace add https://github.com/craigtkhill/spec-driven-development
-/plugin install spec-driven-development@spec-driven-development
+/plugin marketplace add https://github.com/craigtkhill/kaizen-software-factory
+/plugin install kaizen-software-factory@kaizen-software-factory
 ```

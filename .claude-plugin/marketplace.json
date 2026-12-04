@@ -1,20 +1,20 @@
 {
-  "name": "spec-driven-development",
+  "name": "kaizen-software-factory",
   "owner": {
     "name": "Craig Hill",
     "email": "64085763+craigtkhill@users.noreply.github.com"
   },
   "plugins": [
     {
-      "name": "spec-driven-development",
+      "name": "kaizen-software-factory",
       "source": "./",
       "description": "Spec-Driven Development workflow plugin with skills for specification writing, test-driven development, and commit management",
       "version": "1.2.0",
       "author": {
         "name": "Craig Hill"
       },
-      "homepage": "https://github.com/craigtkhill/spec-driven-development",
-      "repository": "https://github.com/craigtkhill/spec-driven-development.git"
+      "homepage": "https://github.com/craigtkhill/kaizen-software-factory",
+      "repository": "https://github.com/craigtkhill/kaizen-software-factory.git"
     }
   ]
 }

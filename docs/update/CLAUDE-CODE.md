@@ -7,5 +7,5 @@ cd .claude
 git pull origin main
 cd ..
 git add .claude
-git commit -m "chore: update spec-driven-development submodule"
+git commit -m "chore: update kaizen-software-factory submodule"
 ```

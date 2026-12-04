@@ -7,5 +7,5 @@ cd .codex
 git pull origin main
 cd ..
 git add .codex
-git commit -m "chore: update spec-driven-development submodule"
+git commit -m "chore: update kaizen-software-factory submodule"
 ```

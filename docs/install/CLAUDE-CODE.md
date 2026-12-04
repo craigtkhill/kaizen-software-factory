@@ -11,7 +11,7 @@ This setup will:
 
 ```bash
 # Add Spec-Driven Development as a submodule
-git submodule add https://github.com/craigtkhill/spec-driven-development.git .claude
+git submodule add https://github.com/craigtkhill/kaizen-software-factory.git .claude
 
 # Initialize the submodule
 git submodule update --init --recursive

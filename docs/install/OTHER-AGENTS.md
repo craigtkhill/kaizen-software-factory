@@ -8,7 +8,7 @@ Most agent harnesses follow this pattern for project-specific configuration:
 
 ```bash
 # 1. Add Spec-Driven Development as a git submodule in your agent harness's config directory
-git submodule add https://github.com/craigtkhill/spec-driven-development.git .<harness-name>
+git submodule add https://github.com/craigtkhill/kaizen-software-factory.git .<harness-name>
 
 # 2. Initialize the submodule
 git submodule update --init --recursive
