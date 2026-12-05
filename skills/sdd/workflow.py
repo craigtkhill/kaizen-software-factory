@@ -66,68 +66,58 @@ work = ask_user("Is this a skill, a prototype, or development?", ["skill", "prot
 if work == "skill":
     run_skill("create-skill")
 elif work == "prototype":
-    with loop("Human loop", "hours: the human specifies, then verifies"):
-        while True:
-            requirements = []
+    requirements = []
 
-            while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
-                requirements.append(clarify(requirement))
+    with loop("Human loop", "the human specifies what to build and how to verify it"):
+        while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
+            requirements.append(add_example(clarify(requirement)))
 
-            prepare_dependencies()
+    prepare_dependencies()
 
-            run_skill("prototyping")
+    with loop("Agent loop", "seconds to minutes: until every example works"):
+        run_skill("prototyping")
 
+        while not check_if("the prototype does what each example says, checked by hand"):
             run_skill("write-code")
-
-            verdict = ask_user("Does it do what you wanted?", ["yes", "no"])
-
-            if verdict == "yes":
-                break
 else:
     kind = ask_user("Is this an engineering feature or a data feature?", ["engineering", "data"])
 
-    with loop("Human loop", "hours: the human specifies with examples, then verifies"):
-        while True:
-            requirements = []
+    requirements = []
 
-            while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
-                requirements.append(add_example(clarify(requirement)))
+    with loop("Human loop", "the human specifies what to build and how to verify it"):
+        while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
+            requirements.append(add_example(clarify(requirement)))
 
-            prepare_dependencies()
+    prepare_dependencies()
 
-            with loop("Agent loop", "seconds to minutes: until the acceptance tests pass"):
-                if kind == "data":
-                    run_skill("evaluation")
-                else:
-                    run_skill("acceptance-test")
+    with loop("Agent loop", "seconds to minutes: until the acceptance tests pass"):
+        if kind == "data":
+            run_skill("evaluation")
+        else:
+            run_skill("acceptance-test")
 
-                while not check_if("the acceptance tests or the evaluation pass"):
-                    for requirement in requirements:
-                        commit_type = assign_commit_type(requirement)
+        while not check_if("the acceptance tests or the evaluation pass"):
+            for requirement in requirements:
+                commit_type = assign_commit_type(requirement)
 
-                        run_skill("specifying-requirements", requirement)
+                run_skill("specifying-requirements", requirement)
 
-                        run_skill("test-driven-development", f"Turn the example into the test. Skip it if the test exists.\n\n{requirement}")
+                run_skill("test-driven-development", f"Turn the example into the test. Skip it if the test exists.\n\n{requirement}")
 
-                        while not check_if("the new test passes"):
-                            run_skill("write-code")
+                while not check_if("the new test passes"):
+                    run_skill("write-code")
 
-                        if check_if("the new code has a try/except or an edge-case branch"):
-                            run_skill("error-handling")
+                if check_if("the new code has a try/except or an edge-case branch"):
+                    run_skill("error-handling")
 
-                        run_skill("refactoring-code")
+                run_skill("refactoring-code")
 
-                        while not check_if("the pre-commit hooks pass"):
-                            run_skill("pre-commit-hooks")
+                while not check_if("the pre-commit hooks pass"):
+                    run_skill("pre-commit-hooks")
 
-                        run_skill("write-commit-message", f"The commit type is {commit_type}.")
+                run_skill("write-commit-message", f"The commit type is {commit_type}.")
 
-                    if kind == "data":
-                        run_skill("evaluation")
-                    else:
-                        run_skill("acceptance-test")
-
-            verdict = ask_user("Does it do what you wanted?", ["yes", "no"])
-
-            if verdict == "yes":
-                break
+            if kind == "data":
+                run_skill("evaluation")
+            else:
+                run_skill("acceptance-test")
