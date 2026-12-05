@@ -1,4 +1,4 @@
-# Spec-Driven Development
+# Kaizen Software Factory
 
 ```
    _____ ____  ____
@@ -10,24 +10,24 @@
           Spec-Driven Development
 ```
 
-**Agents and configs following a Spec-Driven Development process**
-
-This repository is designed for **agent harnesses** like:
-- **Claude Code**
-- **Codex**
-- **OpenCode**
-- **Pi**
-
-
-Spec-Driven Development provides a structured workflow for developing applications using agent harnesses, emphasizing specification-first development with comprehensive testing to ensure stability while moving with higher velocity.
-
-*Note.* The aspiration is to make this toolkit agent harness agnostic. However, it is currently heavily configured for Claude Code.
+**Spec-driven skills: humans specify what to build and how to verify it, agents build in fast loops until it passes.**
 
 ## Workflow
 
 ![Workflow](workflow.svg)
 
-The diagram is generated from [`workflow.py`](skills/sdd/workflow.py):
+The `sdd` skill has three separate modes:
+
+- **Skill**: create or change a skill.
+- **Prototype**: quick code to try an idea. The agent checks each example by hand.
+- **Development**: a full feature. Each example becomes a test.
+
+Each mode with requirements has two loops:
+
+- **Human loop**: the human specifies what to build and how to verify it. Each requirement is `I want X so that I can Y`, clarified until there are no gaps, with a confirmed given/when/then example. The human does not check the result: the examples do.
+- **Agent loop**: agents build and verify against the examples, and repeat until everything passes. A faster loop runs more often before the work moves on.
+
+The diagram is generated from [`workflow.py`](skills/sdd/workflow.py). Each `with loop(...)` block in it is a box in the diagram:
 
 ```bash
 uv run python -I skills/sdd/create_diagram.py skills/sdd/workflow.py workflow.svg
