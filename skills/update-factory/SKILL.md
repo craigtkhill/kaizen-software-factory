@@ -11,22 +11,24 @@ The human specifies, the agent does the work. Ask the human only for a requireme
 
 ## 1. Find the version the project follows
 
-The factory lives in the harness folder of the project, for example `.claude/`.
+The factory lives in the harness folder of the project: `.claude`, `.codex`, `.opencode`, or `.pi`. Find the folder that holds the factory. In the commands below, `<harness>` is that folder.
 
-- **Submodule install:** the committed submodule pointer is the version. Read it with `git rev-parse HEAD:.claude`.
+- **Submodule install:** the committed submodule pointer is the version. Read it with `git rev-parse HEAD:<harness>`.
 - **Plugin install:** read the commit from `.kaizen-factory` in the project root.
 - **Neither:** this is the first check. Every rule is new, so check the project against all the skills.
 
 ## 2. Pull the new version
 
-- **Submodule install:** `git -C .claude pull origin main`
+- **Submodule install:** `git -C <harness> pull origin main`
 - **Plugin install:** update the plugin, then clone `https://github.com/craigtkhill/kaizen-software-factory` to a temporary folder to read the diff.
 
 ## 3. List the rules that changed
 
 ```bash
-git -C .claude diff <old>..<new> -- skills/
+git -C <harness> diff <old>..<new> -- skills/
 ```
+
+For a plugin install, run the diff in the temporary clone.
 
 Read each changed hunk. Write one line for each rule that was added or changed, with its skill name. Skip changes to wording that do not change what the project must do.
 
@@ -48,7 +50,7 @@ If a fix is blocked, skip it and record why.
 
 ## 6. Record the new version
 
-- **Submodule install:** `git add .claude`, then commit `chore: update kaizen-software-factory to <short new commit>`.
+- **Submodule install:** `git add <harness>`, then commit `chore: update kaizen-software-factory to <short new commit>`.
 - **Plugin install:** write the new commit to `.kaizen-factory`, then commit it with the same message.
 
 Do this last, so the version moves only after the project follows it.
