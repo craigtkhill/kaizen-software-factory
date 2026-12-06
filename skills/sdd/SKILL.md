@@ -9,7 +9,7 @@ The workflow is defined as code in [workflow.py](workflow.py).
 
 Ask every `ask_user` in `workflow.py` before the first `run_skill`, on every path. The human only specifies: what to build, and how to verify it. The human does not check the result.
 
-1. With the AskUserQuestion tool, ask "Is this a skill, a prototype, or development?" with three options: `skill`, `prototype`, `development`. Each option is a separate mode.
+1. With the AskUserQuestion tool, ask "Is this a skill, an update, a prototype, or development?" with four options: `skill`, `update`, `prototype`, `development`. Each option is a separate mode.
    - For `development` only, then ask "Is this an engineering feature or a data feature?" with two options: `engineering`, `data`.
 2. For `prototype` and `development`, ask "What do you want to build? Answer as: I want X so that I can Y. Type done when finished." as a plain chat message. Do not use the AskUserQuestion tool. Wait for the reply. Repeat until the user answers `done`.
    - The user writes each requirement, one `I want X so that I can Y.` per reply. If a reply does not follow this form, ask the user to write it again in this form. Do not write, reword, or suggest it.

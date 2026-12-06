@@ -61,10 +61,12 @@ def assign_commit_type(requirement: str) -> str:
     return agent.run(f"Do not ask the user. Reply with only the conventional commit type (feat, fix, perf, refactor, test, docs, style, chore, ci, or build) for this requirement: {requirement}").strip()
 
 
-work = ask_user("Is this a skill, a prototype, or development?", ["skill", "prototype", "development"])
+work = ask_user("Is this a skill, an update, a prototype, or development?", ["skill", "update", "prototype", "development"])
 
 if work == "skill":
     run_skill("create-skill")
+elif work == "update":
+    run_skill("update-factory")
 elif work == "prototype":
     requirements = []
 

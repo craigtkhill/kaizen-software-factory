@@ -14,6 +14,7 @@
 |create-skill:{SKILL.md}
 |pre-commit-hooks:{SKILL.md,RUST.md}
 |error-handling:{SKILL.md}
+|update-factory:{SKILL.md}
 
 ## 🚨 CRITICAL PRE-FLIGHT CHECK 🚨
 
@@ -61,5 +62,7 @@ Development workflow skills are available to guide common tasks:
 - **`pre-commit-hooks`**: Use when running pre-commit hooks manually. This project uses `prek`, not `pre-commit`. Defines correct commands for running hooks.
 
 - **`error-handling`**: Use when writing, reviewing, or refactoring a try/except (or edge-case branch). Defines when to add a handler, when to remove one, and how to justify keeping it.
+
+- **`update-factory`**: Use when updating kaizen-software-factory in a project that uses it. Defines how to pull the new skills, find what changed, and backfill or refactor the project to follow the new rules.
 
 - **`modern-web-guidance`** (Google, external): Use for any web development. Install with `npx modern-web-guidance@latest install`.
