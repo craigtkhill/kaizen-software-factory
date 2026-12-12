@@ -25,7 +25,7 @@ The `sdd` skill has four separate modes:
 
 Each mode with requirements has two loops:
 
-- **Human loop**: the human specifies what to build and how to verify it. Each requirement is `I want X so that I can Y`, clarified until there are no gaps, with a confirmed given/when/then example. The human does not check the result: the examples do.
+- **Human loop**: the human specifies what to build and how to verify it. The human describes each requirement in their own words. The agent asks about every gap in the what and the why, then writes it as `I want X so that I can Y`, with a confirmed given/when/then example. The human does not check the result: the examples do.
 - **Agent loop**: agents build and verify against the examples, and repeat until everything passes. A faster loop runs more often before the work moves on.
 
 The diagram is generated from [`workflow.py`](skills/sdd/workflow.py). Each `with loop(...)` block in it is a box in the diagram:

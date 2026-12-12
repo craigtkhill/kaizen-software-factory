@@ -44,7 +44,7 @@ Work one rule at a time, in the agent loop:
 2. **Use the `pre-commit-hooks` skill** and run the tests. Repeat until both pass.
 3. **Use the `write-commit-message` skill.** Make one commit for each rule.
 
-If a fix needs a requirement or an example that the project does not have, ask the human for it in the same form as the `sdd` skill: `I want X so that I can Y.`, then a confirmed given/when/then example.
+If a fix needs a requirement or an example that the project does not have, ask the human for it as the `sdd` skill does: clarify the what and the why, write it as `I want X so that I can Y.`, then confirm a given/when/then example.
 
 If a fix is blocked, skip it and record why.
 

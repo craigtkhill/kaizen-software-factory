@@ -32,10 +32,10 @@ def check_if(statement: str) -> bool:
 
 
 def clarify(requirement: str) -> str:
-    while not yolo and not check_if(f"the what and the why of this requirement are clear enough to build it without a guess: {requirement}"):
+    while not yolo and not check_if(f"the what and the why of this requirement are clear enough to build it without a guess, or the why is obvious from what the user said: {requirement}"):
         question = agent.run(f"Change nothing. Reply with one question for the user about a gap in the what or the why of this requirement. Do not suggest an answer: {requirement}")
         requirement += f"\n{question}\n{ask_user(question)}"
-    return requirement
+    return agent.run(f"Change nothing. Write this requirement as one line: I want X so that I can Y. Use only what the user said, and infer the why only when it is obvious: {requirement}")
 
 
 def add_example(requirement: str) -> str:
@@ -71,7 +71,7 @@ elif work == "prototype":
     requirements = []
 
     with loop("Human loop", "the human specifies what to build and how to verify it"):
-        while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
+        while (requirement := ask_user("What do you want to build? Type done when finished.")) != "done":
             requirements.append(add_example(clarify(requirement)))
 
     prepare_dependencies()
@@ -87,7 +87,7 @@ else:
     requirements = []
 
     with loop("Human loop", "the human specifies what to build and how to verify it"):
-        while (requirement := ask_user("What do you want to build? Answer as: I want X so that I can Y. Type done when finished.")) != "done":
+        while (requirement := ask_user("What do you want to build? Type done when finished.")) != "done":
             requirements.append(add_example(clarify(requirement)))
 
     prepare_dependencies()
