@@ -35,7 +35,7 @@ This repository contains reusable skills for software development workflows usin
 
 Development workflow skills are available to guide common tasks:
 
-- **`sdd`**: Use when implementing new features or functionality. Provides complete workflow from specification through testing to implementation.
+- **`sdd`**: Use whenever the user asks for a feature, a change, a fix, or anything to build. Provides complete workflow from specification through testing to implementation.
 
 - **`specifying-requirements`**: Use when specifying a feature. Defines requirements as named, ignored Rust tests with the user story in the module doc.
 
