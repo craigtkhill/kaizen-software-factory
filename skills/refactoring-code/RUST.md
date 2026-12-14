@@ -193,6 +193,39 @@ pub use authentication::login;
 pub use authorization::check_permission;
 ```
 
+### Pattern 4: Thin main
+
+`src/main.rs` only parses the arguments, calls `run` in `src/lib.rs`, prints the result, and exits with an error code on failure. All other logic lives in `src/lib.rs`, where unit tests can reach it.
+
+```rust
+// src/lib.rs
+use std::{fs, io, path::Path};
+
+pub fn run(path: &Path) -> io::Result<usize> {
+    Ok(fs::read_to_string(path)?.split_whitespace().count())
+}
+
+// src/main.rs
+use std::{env, path::PathBuf, process::ExitCode};
+
+fn main() -> ExitCode {
+    let Some(path) = env::args().nth(1).map(PathBuf::from) else {
+        eprintln!("usage: wc <path>");
+        return ExitCode::FAILURE;
+    };
+    match wc::run(&path) {
+        Ok(count) => {
+            println!("{count}");
+            ExitCode::SUCCESS
+        }
+        Err(error) => {
+            eprintln!("{error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+```
+
 ## Rust-Specific Best Practices
 
 ### Use `mod.rs` for Orchestration
