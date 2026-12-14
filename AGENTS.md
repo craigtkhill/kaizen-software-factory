@@ -1,4 +1,4 @@
-[Skills Index]|roots: .claude/skills,.codex/skills,.opencode/skills,.pi/skills
+[Skills Index]|roots: skills
 |IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any skill tasks.
 |sdd:{SKILL.md}
 |specifying-requirements:{SKILL.md}

@@ -11,20 +11,11 @@ Skills in for Agents provide reusable workflows and guidelines. This skill docum
 
 ## Required File Structure
 
-These skills are designed to be agent harness agnostic. They live in the dotfolders for the agentic application
-examples include.
-```
-.claude/
-.codex/
-.opencode/
-.pi/
-```
-
-Henceforth, we will use .harness/ as shorthand
+These skills ship as a Claude Code plugin. They live in the `skills/` folder at the plugin root.
 
 Every skill must have:
 ```
-.harness/skills/skill-name/
+skills/skill-name/
 ├── SKILL.md (REQUIRED - main skill file with frontmatter)
 ├── supporting-file.md (optional)
 └── templates/ (optional)
@@ -46,7 +37,7 @@ description: Brief description of what this skill does and when to use it
 **Frontmatter Rules:**
 - `name`: Lowercase letters, numbers, hyphens only (max 64 chars)
 - `description`: Explain WHAT it does + WHEN to use it (max 1024 chars)
-- Critical: agent harnesses use description for automatic skill discovery
+- Critical: Claude Code uses the description for automatic skill discovery
 
 ### 2. Main Content
 
@@ -107,7 +98,7 @@ Additionally register skills to the projects AGENTS.md file.
 
 When creating a new skill:
 
-- [ ] Create directory: `.harness/skills/skill-name/`
+- [ ] Create directory: `skills/skill-name/`
 - [ ] Create `SKILL.md` with YAML frontmatter
 - [ ] Add `name` field (lowercase, hyphens, max 64 chars)
 - [ ] Add `description` field (WHAT + WHEN, max 1024 chars)
