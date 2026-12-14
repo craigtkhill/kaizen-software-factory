@@ -66,3 +66,11 @@ Development workflow skills are available to guide common tasks:
 - **`update-factory`**: Use when updating kaizen-software-factory in a project that uses it. Defines how to pull the new skills, find what changed, and backfill or refactor the project to follow the new rules.
 
 - **`modern-web-guidance`** (Google, external): Use for any web development. Install with `npx modern-web-guidance@latest install`.
+
+## Versioning
+
+Every commit bumps `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, in the same commit, so Claude Code auto updates the plugin after each push to `main`:
+
+- Breaking change (`!` or `BREAKING CHANGE`): bump major, e.g. `1.4.1` → `2.0.0`
+- `feat`: bump minor, e.g. `1.3.0` → `1.4.0`
+- Any other type: bump patch, e.g. `1.4.0` → `1.4.1`

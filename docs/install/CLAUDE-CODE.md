@@ -1,23 +1,36 @@
-# Claude Code Setup
+# Claude Code Plugin Setup
 
-Run all commands from your **project root**.
-
-This setup will:
-1. Clone Kaizen Software Factory to `.claude/` directory, creating `.claude/AGENTS.md`
-2. Create a symlink `CLAUDE.md` in the project root pointing to `.claude/AGENTS.md`
-3. Claude Code will read `CLAUDE.md` and access the skills index
+Kaizen Software Factory installs only as a Claude Code plugin.
 
 ## Installation
 
-```bash
-# Add Kaizen Software Factory as a submodule
-git submodule add https://github.com/craigtkhill/kaizen-software-factory.git .claude
+Run these commands in Claude Code:
 
-# Initialize the submodule
-git submodule update --init --recursive
-
-# Create symlink to submodule's AGENTS.md for Claude Code (from project root)
-ln -s .claude/AGENTS.md CLAUDE.md
+```
+/plugin marketplace add https://github.com/craigtkhill/kaizen-software-factory
+/plugin install kaizen-software-factory@kaizen-software-factory
 ```
 
-See [Update Instructions](../update/CLAUDE-CODE.md) for how to update Kaizen Software Factory.
+## Auto Update
+
+Every push to `main` bumps the plugin version. Turn on auto update so Claude Code pulls the new version at startup.
+
+In `~/.claude/settings.json`, set `autoUpdate` on the marketplace:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "kaizen-software-factory": {
+      "source": {
+        "source": "github",
+        "repo": "craigtkhill/kaizen-software-factory"
+      },
+      "autoUpdate": true
+    }
+  }
+}
+```
+
+Or run `/plugin`, open **Marketplaces**, select `kaizen-software-factory`, and enable auto update.
+
+To update a project to follow the new skills, ask your agent to use the `update-factory` skill.

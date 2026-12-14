@@ -38,15 +38,7 @@ uv run python -I skills/sdd/create_diagram.py skills/sdd/workflow.py workflow.sv
 
 ### Installation
 
-Choose your agent harness and follow the installation guide:
-
-- **[Claude Code](docs/install/CLAUDE-CODE.md)** - Setup for Claude Code users
-- **[Codex](docs/install/CODEX.md)** - Setup for Codex users
-- **[OpenCode](docs/install/OPENCODE.md)** - Setup for OpenCode users
-- **[Pi](docs/install/PI.md)** - Setup for Pi users
-- **[Other Agents](docs/install/OTHER-AGENTS.md)** - Setup for other agent harnesses
-
-### Install as Claude Code Plugin
+Kaizen Software Factory installs only as a Claude Code plugin, with auto update. See the **[Claude Code plugin guide](docs/install/CLAUDE-CODE.md)**.
 
 ```bash
 /plugin marketplace add https://github.com/craigtkhill/kaizen-software-factory

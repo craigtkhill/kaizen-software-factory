@@ -11,24 +11,19 @@ The human specifies, the agent does the work. Ask the human only for a requireme
 
 ## 1. Find the version the project follows
 
-The factory lives in the harness folder of the project: `.claude`, `.codex`, `.opencode`, or `.pi`. Find the folder that holds the factory. In the commands below, `<harness>` is that folder.
+The factory installs as a Claude Code plugin. Read the commit the project follows from `.kaizen-factory` in the project root.
 
-- **Submodule install:** the committed submodule pointer is the version. Read it with `git rev-parse HEAD:<harness>`.
-- **Plugin install:** read the commit from `.kaizen-factory` in the project root.
-- **Neither:** this is the first check. Every rule is new, so check the project against all the skills.
+If the file does not exist, this is the first check. Every rule is new, so check the project against all the skills.
 
 ## 2. Pull the new version
 
-- **Submodule install:** `git -C <harness> pull origin main`
-- **Plugin install:** update the plugin, then clone `https://github.com/craigtkhill/kaizen-software-factory` to a temporary folder to read the diff.
+Update the plugin, then clone `https://github.com/craigtkhill/kaizen-software-factory` to a temporary folder to read the diff. In the commands below, `<clone>` is that folder.
 
 ## 3. List the rules that changed
 
 ```bash
-git -C <harness> diff <old>..<new> -- skills/
+git -C <clone> diff <old>..<new> -- skills/
 ```
-
-For a plugin install, run the diff in the temporary clone.
 
 Read each changed hunk. Write one line for each rule that was added or changed, with its skill name. Skip changes to wording that do not change what the project must do.
 
@@ -50,8 +45,7 @@ If a fix is blocked, skip it and record why.
 
 ## 6. Record the new version
 
-- **Submodule install:** `git add <harness>`, then commit `chore: update kaizen-software-factory to <short new commit>`.
-- **Plugin install:** write the new commit to `.kaizen-factory`, then commit it with the same message.
+Write the new commit to `.kaizen-factory`, then commit `chore: update kaizen-software-factory to <short new commit>`.
 
 Do this last, so the version moves only after the project follows it.
 
