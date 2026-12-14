@@ -118,7 +118,7 @@ When creating a new skill:
 ✅ **Rust first** - Write SKILL.md for Rust: Rust code, commands, and examples belong in SKILL.md
 ✅ **Separate other languages** - Put details for another language in its own file (PYTHON.md, etc.) only where it differs from the Rust approach
 ✅ **Provide complete templates** - Include full templates, not partial ones
-✅ **Prioritize clear descriptions** - Use examples only when necessary for clarity
+✅ **Rules, not examples** - Write the rule only. Do not copy the confirmed given/when/then examples into the skill: they verify the change, they are not skill text. Add a code example only when the rule is unclear without it
 ✅ **Work in small steps** - Only implement what was requested, collaborate incrementally in small steps with the user
 ✅ **Use positive framing** - Describe what to do rather than what not to do when writing guidelines but use negatives when it provides extra clarity
 
