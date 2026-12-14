@@ -5,7 +5,7 @@ description: Use during REFACTOR phase of TDD (after GREEN), when logic is dupli
 
 # Refactoring Code Skill
 
-This skill provides detailed guidance for the **REFACTOR** phase of the RED-GREEN-REFACTOR cycle and for any situation where code structure needs improvement without changing behavior.
+This skill provides detailed guidance for the **REFACTOR** phase of the TEST-GREEN-REFACTOR cycle and for any situation where code structure needs improvement without changing behavior.
 
 **When to use this skill:**
 - After tests pass (GREEN phase complete) — this is the standard TDD trigger
@@ -18,10 +18,10 @@ This skill provides detailed guidance for the **REFACTOR** phase of the RED-GREE
 
 ### 1. Refactor After GREEN in TDD
 
-Refactoring belongs **exclusively** in the REFACTOR phase — never while RED or during GREEN.
+Refactoring belongs **exclusively** in the REFACTOR phase — never while writing tests or during GREEN.
 
 ```
-RED   → Write a failing test (no refactoring here)
+TEST  → Write the test first (no refactoring here)
 GREEN → Write minimal code to pass (no refactoring here)
 REFACTOR → Improve structure NOW ← (this skill)
 VERIFY → Run all tests again
@@ -181,9 +181,9 @@ After refactoring:
 
 ## Integration with TDD Workflow
 
-Refactoring belongs in **Step 4** of the RED-GREEN-REFACTOR cycle:
+Refactoring belongs in **Step 4** of the TEST-GREEN-REFACTOR cycle:
 
-1. **RED**: Write a failing test
+1. **TEST**: Write the test first
 2. **GREEN**: Write minimal code to pass
 3. **VERIFY**: Run all tests
 4. **REFACTOR**: Improve code quality ← (this skill)

@@ -164,7 +164,7 @@ fn test_should_parse_and_validate_complex_structure() {
 
 Use `cargo` as the build tool and `cargo-nextest` as the test runner (`cargo install cargo-nextest`). Nextest runs tests in a separate process per test and is significantly faster than `cargo test` on multi-test suites.
 
-### Run single test (during TDD RED/GREEN phases):
+### Run single test (during the TDD GREEN phase):
 ```bash
 cargo nextest run -E 'test(test_should_validate_input)'
 ```
@@ -280,7 +280,7 @@ pub fn process_model(model: Model) -> Result<()> {
 
 **Why tests go above implementation:**
 - Tests define the interface first (TDD principle)
-- See failing tests before writing implementation
+- Write tests before writing implementation
 - Tests document expected behavior at the top
 - Implementation follows the contract defined by tests
 

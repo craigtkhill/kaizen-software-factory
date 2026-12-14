@@ -74,7 +74,7 @@ Do NOT include AI attribution, co-authored-by lines, or any other footers.
 Commit once per completed requirement in the SDD cycle:
 
 ```
-spec written → tests RED → tests GREEN → hooks pass → COMMIT
+spec written → tests written → tests GREEN → hooks pass → COMMIT
 ```
 
 - One commit per requirement (or tightly related group of requirements)
@@ -86,7 +86,7 @@ spec written → tests RED → tests GREEN → hooks pass → COMMIT
 When following the spec-driven development workflow:
 
 1. Pick an ignored requirement test
-2. Write test → see RED
+2. Write test
 3. Implement → see GREEN
 4. Run ALL tests → all pass
 5. Run `prek run --all-files` → all hooks pass

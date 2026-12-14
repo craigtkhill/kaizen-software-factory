@@ -89,7 +89,7 @@ from pydantic import ValidationError
 
 Use `uv` as the package manager.
 
-### Run single test (during TDD RED/GREEN phases):
+### Run single test (during the TDD GREEN phase):
 ```bash
 uv run pytest src/module/feature/test.py::TestClass::test_name -v
 ```

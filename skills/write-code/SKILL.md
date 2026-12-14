@@ -1,11 +1,11 @@
 ---
 name: write-code
-description: Use when implementing code to make failing tests pass. Defines the GREEN phase: minimal implementation, no untested features, and running the tests.
+description: Use when implementing code to make new tests pass. Defines the GREEN phase: minimal implementation, no untested features, and running the tests.
 ---
 
 # Write Code
 
-Write the code that makes failing tests pass. Run this skill after the `test-driven-development` skill has produced tests that fail (RED).
+Write the code that makes the new tests pass. Run this skill after the `test-driven-development` skill has written the tests.
 
 ## GREEN: Write Minimal Implementation
 

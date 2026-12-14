@@ -1,17 +1,17 @@
 ---
 name: test-driven-development
-description: Use when writing tests. Defines RED-GREEN-REFACTOR cycle and test execution workflow; the GREEN implementation lives in the write-code skill.
+description: Use when writing tests. Defines the test-first TEST-GREEN-REFACTOR cycle and test execution workflow; the GREEN implementation lives in the write-code skill.
 ---
 
 # Test-Driven Development (TDD) Skill
 
-This skill defines the proper TDD workflow: write test(s), run them (RED), implement minimal code (GREEN), run ALL tests (VERIFY), repeat.
+This skill defines the proper TDD workflow: write test(s) first, implement minimal code and run the tests (GREEN), run ALL tests (VERIFY), repeat.
 
 **Language-specific details**:
 - For Python projects: See `test-driven-development/PYTHON.md` for pytest patterns, running tests, and Python-specific examples
 - Other languages: Add new files to `test-driven-development/` directory as needed
 
-## TDD Cycle: RED → GREEN → REFACTOR
+## TDD Cycle: TEST → GREEN → REFACTOR
 
 ### How Many Tests to Write at Once?
 
@@ -27,23 +27,9 @@ This skill defines the proper TDD workflow: write test(s), run them (RED), imple
 - Design is straightforward
 - You're confident in the implementation approach
 
-### 1. RED: Write Failing Test(s)
+### 1. TEST: Write the Test(s) First
 
-Write test(s) that fail.
-
-**Key principle**: Each test must fail for the right reason (missing implementation, not syntax error).
-
-**CRITICAL - Run the tests - they MUST fail:**
-- ❌ DO NOT write implementation before running the tests
-- ❌ DO NOT skip the RED phase
-- ✅ DO run the tests to verify they fail
-- Verify they fail with expected error (import error, assertion failure, etc.)
-- Expected outcome: RED (tests fail)
-
-**Why RED is mandatory:**
-- Confirms the tests actually test something
-- Prevents false positives (tests that always pass)
-- Validates test setup is correct
+Write the test(s) before the implementation. Go straight to GREEN.
 
 ### 2. GREEN: Write Minimal Implementation
 
@@ -94,18 +80,10 @@ After all tests pass, continue with next requirements and repeat the cycle.
 - ✅ DO keep test names accurate; renaming a test changes the spec
 - No markers to update: passing = done, ignored = not built
 
-### Rule 2: Always Run Tests
-**CRITICAL**: Tests MUST go through the RED → GREEN → VERIFY cycle:
-1. **RED**: Run tests to see them FAIL (before implementing)
-2. **GREEN**: Run tests to see them PASS (after implementing)
+### Rule 2: Test First, Then Run Tests
+1. **TEST**: Write the tests before the implementation
+2. **GREEN**: Implement, then run the tests to see them PASS
 3. **VERIFY**: Run **ALL tests** in the project to verify nothing broke
-
-❌ **NEVER skip the RED phase** - Always see tests fail before implementing
-
-**Why this matters:**
-- RED phase confirms tests actually test something (prevents false positives)
-- GREEN phase confirms implementation works
-- VERIFY phase ensures no regression in existing functionality
 
 ### Rule 3: Minimal Implementation
 - Use the `write-code` skill; it writes ONLY enough code to make the current test pass
@@ -169,12 +147,10 @@ When writing tests:
 ## Common Mistakes to Avoid
 
 ### ❌ Not Running Tests Enough
-- Skipping the RED phase (not verifying test fails)
 - Skipping the GREEN phase (not verifying test passes)
 - Skipping the VERIFY phase (not running all tests)
 
 ### ❌ Writing Bad Tests
-- Tests that don't fail when they should
 - Tests with multiple assertions (unless intrinsically coupled)
 - Tests that don't clearly document what they're testing
 - Using mocks — always use real implementations instead of mocks
@@ -185,16 +161,12 @@ Use this checklist for your TDD workflow **in this exact order**:
 
 1. [ ] Tests written with clear names and documentation
 2. [ ] Each test started from an ignored requirement stub
-3. [ ] **Tests run and FAILED (RED)** ✓ ← DO NOT SKIP THIS
-4. [ ] Minimal implementation written (ONLY after seeing RED)
-5. [ ] Tests run and PASSED (GREEN) ✓
-6. [ ] ALL tests run and PASSED (VERIFY) ✓
-7. [ ] `#[ignore]` removed from the tests now passing
-8. [ ] Code refactored if needed (optional)
-9. [ ] ALL tests still pass after refactoring
-10. [ ] No broken tests
-11. [ ] Ready to continue
-
-**Critical reminder:** Steps 3-6 MUST happen in order:
-- RED (tests fail) → then implement → GREEN (tests pass) → then VERIFY (all tests pass)
+3. [ ] Minimal implementation written (ONLY after the tests)
+4. [ ] Tests run and PASSED (GREEN) ✓
+5. [ ] ALL tests run and PASSED (VERIFY) ✓
+6. [ ] `#[ignore]` removed from the tests now passing
+7. [ ] Code refactored if needed (optional)
+8. [ ] ALL tests still pass after refactoring
+9. [ ] No broken tests
+10. [ ] Ready to continue
 

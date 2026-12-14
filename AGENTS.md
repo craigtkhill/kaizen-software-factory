@@ -41,9 +41,9 @@ Development workflow skills are available to guide common tasks:
 
 - **`acceptance-test`**: Use when writing acceptance tests or scenarios. Defines Given/When/Then format and acceptance test patterns.
 
-- **`test-driven-development`**: Use when writing tests. Defines RED-GREEN-REFACTOR cycle and test execution workflow. Includes language-specific guidance in PYTHON.md, RUST.md files.
+- **`test-driven-development`**: Use when writing tests. Defines the test-first TEST-GREEN-REFACTOR cycle and test execution workflow. Includes language-specific guidance in PYTHON.md, RUST.md files.
 
-- **`write-code`**: Use when implementing code to make failing tests pass. Defines the GREEN phase: minimal implementation, no untested features, and running the tests.
+- **`write-code`**: Use when implementing code to make new tests pass. Defines the GREEN phase: minimal implementation, no untested features, and running the tests.
 
 - **`prototyping`**: Use before writing code for a prototype. Defines the short path: the repo's existing language (Python, or TypeScript for frontend, when the repo shows no clear pattern), then the write-code skill, skipping specs, tests, and the rest of the workflow.
 
