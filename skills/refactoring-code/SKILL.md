@@ -71,7 +71,7 @@ Each unit (function, type, module) has one reason to change.
 - **Separation of concerns:** Keep distinct concerns apart (I/O, business rules, presentation, persistence). Split a unit that mixes them.
 - **Cohesion and coherence:** Everything in a unit serves one purpose, and its name describes it. Move out code that does not belong. Merge pieces that only make sense together.
 - **Modularity:** Modules expose a small interface and hide their internals. A module can be swapped or tested alone. Remove circular dependencies and reaching into another module's internals.
-- **Thin main:** Keep `main` thin, the idiomatic way for the language. It parses the arguments, calls the library, reports the result, and sets the exit code. All other logic moves into library code, where tests can reach it. For Rust, see [RUST.md](RUST.md#pattern-4-thin-main).
+- **Thin main:** Keep `main` thin, the idiomatic way for the language. It parses the arguments, calls the library, reports the result, and sets the exit code. All other logic moves into library code, where tests can reach it.
 
 **Violations to watch for:**
 - A function that parses, validates, and writes to storage

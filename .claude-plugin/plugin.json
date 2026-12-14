@@ -1,7 +1,7 @@
 {
   "name": "kaizen-software-factory",
   "description": "Spec-Driven Development workflow plugin with skills for specification writing, test-driven development, and commit management",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "author": {
     "name": "Craig Hill"
   },
