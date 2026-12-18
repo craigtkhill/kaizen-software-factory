@@ -58,19 +58,22 @@ Check each updated dependency for breaking changes, using the changelog or relea
 
 If there are breaking changes, migrate the code to the new API before committing. Do not commit an update that leaves the code broken or deprecated.
 
-### 8. Run tests
+A new version that breaks a tool, such as a type checker, linter or build, is a breaking change too. Read the tool's error message and the release notes, and apply the migration they name: a new config entry, a companion package, or a changed import. Run all checks again after each fix.
 
-Run the full test suite to verify nothing broke.
+### 8. Run all checks
+
+Run every check the project uses: the full test suite, the type checker, the linters and the build. Compare the errors with the errors before the update; only new errors are failures.
 
 ### 9. Handle test failure
 
 If tests fail after updating:
 
 1. Identify which dependency caused the failure
-2. If a breaking change caused it, migrate the code and run the tests again
-3. If the failure cannot be migrated, rollback to the previous state
-4. Report which dependency and version caused the issue
-5. Consider updating dependencies individually to isolate the problem
+2. Read the full error message, and apply the fix it names or the migration in the release notes
+3. Run all checks again, and repeat until they pass
+4. Roll back only when no fix exists, such as an upstream bug with no workaround. Stay on the newest version that passes, and report the dependency, the version, the error and each fix you tried
+5. Ask the user before you keep a dependency on an older major version
+6. Consider updating dependencies individually to isolate the problem
 
 ## Language-Specific Details
 
