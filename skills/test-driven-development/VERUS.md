@@ -12,8 +12,6 @@ Decide for each requirement. Start with a proof. Write a test when one of these 
 
 When only part of the behavior blocks the proof, move the pure logic into its own function. Prove that function, and test the rest.
 
-When you choose a test, add one line above it with the reason: `// test, not proof: <reason>`.
-
 Each requirement has a proof or a test, not both.
 
 ## Structure
