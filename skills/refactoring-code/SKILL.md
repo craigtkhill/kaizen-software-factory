@@ -138,7 +138,7 @@ See [STRATEGIES.md](STRATEGIES.md) for the full list of strategies with When/Act
 
 **Safety rules for refactoring:**
 
-1. **All tests must be GREEN before starting**
+1. **All proofs and tests must be GREEN before starting**
    - Never refactor with failing tests
    - Tests are your safety net
 
@@ -147,7 +147,7 @@ See [STRATEGIES.md](STRATEGIES.md) for the full list of strategies with When/Act
    - Run tests after each change
    - Commit frequently
 
-3. **Run ALL tests after each change**
+3. **Run ALL proofs and tests after each change**
    - Ensures no regression
    - Catches unintended side effects
    - Maintains confidence
@@ -167,7 +167,7 @@ See [STRATEGIES.md](STRATEGIES.md) for the full list of strategies with When/Act
 After refactoring:
 
 **Verification checklist:**
-- [ ] All tests still pass
+- [ ] All proofs and tests still pass
 - [ ] No new compiler warnings
 - [ ] Code is more readable
 - [ ] Variable and function names are descriptive (no single-letter or abbreviated names)

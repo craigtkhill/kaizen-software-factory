@@ -104,9 +104,9 @@ else:
 
                 run_skill("specifying-requirements", requirement)
 
-                run_skill("test-driven-development", f"Turn the example into the test. Skip it if the test exists.\n\n{requirement}")
+                run_skill("test-driven-development", f"Turn the example into a proof, or a test when a proof does not fit. Skip it if it exists.\n\n{requirement}")
 
-                while not check_if("the new test passes"):
+                while not check_if("the new proof or test passes"):
                     run_skill("write-code")
 
                 if check_if("the new code has a try/except or an edge-case branch"):

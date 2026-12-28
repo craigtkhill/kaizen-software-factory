@@ -27,6 +27,10 @@ tokio = "*"             # ✅ YES!
 axum = "*"              # ✅ YES!
 ```
 
+### Exception: `vstd`
+
+`vstd` must match the installed Verus release, and `"*"` does not resolve. Run `cargo verus new --lib example` in a temporary folder and copy its exact `vstd` version. Change it only when you update Verus.
+
 ## Package Manager Commands
 
 Rust uses **cargo** for dependency management:

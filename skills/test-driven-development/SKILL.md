@@ -1,13 +1,20 @@
 ---
 name: test-driven-development
-description: Use when writing tests. Defines the test-first TEST-GREEN-REFACTOR cycle and test execution workflow; the GREEN implementation lives in the write-code skill.
+description: Use when writing proofs or tests. Defines when to prove and when to test, the test-first TEST-GREEN-REFACTOR cycle and test execution workflow; the GREEN implementation lives in the write-code skill.
 ---
 
 # Test-Driven Development (TDD) Skill
 
 This skill defines the proper TDD workflow: write test(s) first, implement minimal code and run the tests (GREEN), run ALL tests (VERIFY), repeat.
 
+## Proof First, Test as the Fallback
+
+In Rust, prove each requirement with Verus. Write a test only when a proof is not possible, is too cumbersome, or makes no sense. See [VERUS.md](VERUS.md) for how to decide and how to write the proof.
+
+In this skill, "test" means the proof or the test of the requirement. The cycle is the same for both: write it first, implement, then run ALL proofs and ALL tests.
+
 **Language-specific details**:
+- For Rust projects: See [VERUS.md](VERUS.md) for proofs and [RUST.md](RUST.md) for tests
 - For Python projects: See `test-driven-development/PYTHON.md` for pytest patterns, running tests, and Python-specific examples
 - Other languages: Add new files to `test-driven-development/` directory as needed
 

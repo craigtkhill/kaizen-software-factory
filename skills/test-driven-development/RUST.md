@@ -2,6 +2,8 @@
 
 Rust-specific patterns and conventions for Test-Driven Development.
 
+**Prove the requirement first.** Use this file only for a requirement that needs a test. See [VERUS.md](VERUS.md).
+
 ## Test File Location
 
 ### Unit Tests
@@ -403,10 +405,10 @@ mod tests {
 
 ## Coverage Goals
 
-This project aims for high test coverage (ideally 100%). Check coverage with:
+Every function has a proof or a test. Coverage does not count proofs, so aim for full coverage of the code without a proof. Check coverage with:
 
 ```bash
 cargo llvm-cov
 ```
 
-Ensure new code has comprehensive test coverage before marking features complete.
+Ensure new code has a proof or comprehensive test coverage before marking features complete.

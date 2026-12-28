@@ -5,7 +5,7 @@ description: Use when implementing code to make new tests pass. Defines the GREE
 
 # Write Code
 
-Write the code that makes the new tests pass. Run this skill after the `test-driven-development` skill has written the tests.
+Write the code that makes the new tests pass. In Rust, a "test" here is a Verus proof or a test. Run this skill after the `test-driven-development` skill has written the tests.
 
 ## GREEN: Write Minimal Implementation
 
@@ -17,7 +17,7 @@ Write the MINIMUM code to make the tests pass.
 - Run the tests to verify they now pass
 - Expected outcome: GREEN (tests pass)
 
-Then run ALL tests in the project to verify nothing broke.
+Then run ALL proofs and ALL tests in the project to verify nothing broke.
 
 ## Rules
 

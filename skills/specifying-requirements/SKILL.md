@@ -6,15 +6,16 @@ description: Use when specifying a feature or adding requirements. Defines requi
 # Specification Writing Skill
 
 This skill defines how to write specifications that follow the project's conventions.
-**The tests are the spec.** There is no separate spec file. A requirement is a test name.
+**The proofs and tests are the spec.** There is no separate spec file. A requirement is the name of a proof or a test.
+Every requirement starts as an ignored test stub. The `test-driven-development` skill then replaces the stub with a proof, or with a test when a proof does not fit.
 **CRITICAL:** Stick to the Domain Specific Language in this document. Do not add your own extra keys or structure.
 
 ## Before Writing a Spec
 
 **CRITICAL — before adding any requirements:**
 
-1. **Check for conflicting specs** — read the existing tests in the same feature area to avoid overlap
-2. **Check for duplicated requirements** — if a test already covers the behavior (even worded differently), do not add another
+1. **Check for conflicting specs** — read the existing proofs and tests in the same feature area to avoid overlap
+2. **Check for duplicated requirements** — if a proof or a test already covers the behavior (even worded differently), do not add another
 3. **Update the existing feature's tests first** if they already cover this feature
 
 ## Specification Location
@@ -72,7 +73,7 @@ The `//!` module doc captures the user story and possible solutions.
 - No test exists = not specified yet
 - `#[ignore = "to-implement"]` = specified, not built
 - `#[ignore = "wont-implement: <reason>"]` = intentionally not built
-- Test passes = done
+- Proof or test passes = done
 
 List the backlog with `cargo nextest run --run-ignored ignored-only`.
 
@@ -144,8 +145,8 @@ Scenarios are only needed when the feature requires end-to-end testing across mu
 This spec skill is **STEP 1** of the spec-driven development workflow:
 
 1. **Write Spec** ← (this skill): module doc + ignored stubs
-2. Write Tests (remove `#[ignore]` and fill in each stub)
-3. Implement Code (to pass tests)
+2. Write Proofs or Tests (replace each stub with a proof, or remove `#[ignore]` and fill in the test)
+3. Implement Code (to pass the proofs and tests)
 
 After completing the spec:
 1. Proceed to filling in the stubs using TDD. Do not wait for user approval.

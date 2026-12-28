@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1643" height="2879" font-family="sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" width="1643" height="2896" font-family="sans-serif" font-size="13">
 <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#555"/></marker></defs>
-<rect width="1643" height="2879" fill="white"/>
+<rect width="1643" height="2896" fill="white"/>
 <rect x="40.0" y="40" width="152.0" height="249" rx="12" fill="none" stroke="#777" stroke-width="1.5"/><text x="50.0" y="57" font-size="16" font-weight="bold" fill="#333" stroke="white" stroke-width="4" paint-order="stroke">Skill</text>
 <rect x="232.0" y="40" width="167.0" height="249" rx="12" fill="none" stroke="#777" stroke-width="1.5"/><text x="242.0" y="57" font-size="16" font-weight="bold" fill="#333" stroke="white" stroke-width="4" paint-order="stroke">Update</text>
 <rect x="439.0" y="40" width="518.5" height="1613" rx="12" fill="none" stroke="#777" stroke-width="1.5"/><text x="449.0" y="57" font-size="16" font-weight="bold" fill="#333" stroke="white" stroke-width="4" paint-order="stroke">Prototype</text>
 <rect x="455.0" y="159" width="486.5" height="510" rx="12" fill="none" stroke="#aaa" stroke-width="1.5"/><text x="465.0" y="176" fill="#777" stroke="white" stroke-width="4" paint-order="stroke">Human loop · the human specifies what to build and how to verify it</text>
 <rect x="504.0" y="1257" width="388.5" height="301" rx="12" fill="none" stroke="#aaa" stroke-width="1.5"/><text x="514.0" y="1274" fill="#777" stroke="white" stroke-width="4" paint-order="stroke">Agent loop · seconds to minutes: until every example works</text>
-<rect x="997.5" y="40" width="605.25" height="2799" rx="12" fill="none" stroke="#777" stroke-width="1.5"/><text x="1007.5" y="57" font-size="16" font-weight="bold" fill="#333" stroke="white" stroke-width="4" paint-order="stroke">Development</text>
+<rect x="997.5" y="40" width="605.25" height="2816" rx="12" fill="none" stroke="#777" stroke-width="1.5"/><text x="1007.5" y="57" font-size="16" font-weight="bold" fill="#333" stroke="white" stroke-width="4" paint-order="stroke">Development</text>
 <rect x="1056.875" y="159" width="486.5" height="510" rx="12" fill="none" stroke="#aaa" stroke-width="1.5"/><text x="1066.875" y="176" fill="#777" stroke="white" stroke-width="4" paint-order="stroke">Human loop · the human specifies what to build and how to verify it</text>
-<rect x="1013.5" y="1257" width="573.25" height="1487" rx="12" fill="none" stroke="#aaa" stroke-width="1.5"/><text x="1023.5" y="1274" fill="#777" stroke="white" stroke-width="4" paint-order="stroke">Agent loop · seconds to minutes: until the acceptance tests pass</text>
+<rect x="1013.5" y="1257" width="573.25" height="1504" rx="12" fill="none" stroke="#aaa" stroke-width="1.5"/><text x="1023.5" y="1274" fill="#777" stroke="white" stroke-width="4" paint-order="stroke">Agent loop · seconds to minutes: until the acceptance tests pass</text>
 <path d="M116.0,115 C116.0,137.0 116.0,137.0 116.0,159" fill="none" stroke="#555" marker-end="url(#arrow)"/>
 <path d="M116.0,194 C116.0,216.0 116.0,216.0 116.0,238" fill="none" stroke="#555" marker-end="url(#arrow)"/>
 <path d="M315.5,115 C315.5,137.0 315.5,137.0 315.5,159" fill="none" stroke="#555" marker-end="url(#arrow)"/>
@@ -55,23 +55,23 @@
 <path d="M1298.125,1657 C1298.125,1679.0 1330.125,1679.0 1330.125,1701" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1314.125" y="1675" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
 <path d="M1330.125,1736 C1330.125,1758.0 1330.125,1758.0 1330.125,1780" fill="none" stroke="#555" marker-end="url(#arrow)"/>
 <path d="M1330.125,1815 C1330.125,1837.0 1313.125,1837.0 1313.125,1859" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1313.125,1912 C1313.125,1934.0 1345.125,1934.0 1345.125,1956" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1329.125" y="1930" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
-<path d="M1345.125,1991 L1345.125,2005 L1452.0,2005 L1452.0,1885.5 L1435.0,1885.5" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1313.125,1912 C1313.125,1924 1240.625,1920 1240.625,1934 L1240.625,2019 L1330.125,2019 L1330.125,2035" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1276.875" y="1930" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
-<path d="M1330.125,2122 C1330.125,2144.0 1298.125,2144.0 1298.125,2166" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1314.125" y="2140" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
-<path d="M1298.125,2201 C1298.125,2223.0 1330.125,2223.0 1330.125,2245" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1330.125,2122 C1330.125,2134 1417.625,2130 1417.625,2144 L1417.625,2229 L1330.125,2229 L1330.125,2245" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1373.875" y="2140" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
-<path d="M1330.125,2280 C1330.125,2302.0 1313.125,2302.0 1313.125,2324" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1313.125,2377 C1313.125,2399.0 1345.125,2399.0 1345.125,2421" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1329.125" y="2395" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
-<path d="M1345.125,2456 L1345.125,2470 L1485.75,2470 L1485.75,2350.5 L1468.75,2350.5" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1313.125,2377 C1313.125,2389 1218.125,2385 1218.125,2399 L1218.125,2484 L1330.125,2484 L1330.125,2500" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1265.625" y="2395" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
-<path d="M1330.125,2535 L1330.125,2549 L1519.75,2549 L1519.75,1630.5 L1408.75,1630.5" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1298.125,1657 C1298.125,1669 1105.5,1665 1105.5,1679 L1105.5,2563 L1315.125,2563 L1315.125,2579" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1201.8125" y="1675" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
-<path d="M1315.125,2649 C1315.125,2671.0 1223.875,2671.0 1223.875,2693" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1269.5" y="2667" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">data</text>
-<path d="M1315.125,2649 C1315.125,2671.0 1387.625,2671.0 1387.625,2693" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1351.375" y="2667" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">engineering</text>
-<path d="M1223.875,2728 L1223.875,2742 L1553.75,2742 L1553.75,1525.0 L1427.5,1525.0" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1387.625,2728 L1387.625,2742 L1553.75,2742 L1553.75,1525.0 L1427.5,1525.0" fill="none" stroke="#555" marker-end="url(#arrow)"/>
-<path d="M1283.125,1560 C1283.125,1572 1041.5,1568 1041.5,1582 L1041.5,2772 L1300.125,2772 L1300.125,2788" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1162.3125" y="1578" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
+<path d="M1313.125,1929 C1313.125,1951.0 1345.125,1951.0 1345.125,1973" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1329.125" y="1947" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
+<path d="M1345.125,2008 L1345.125,2022 L1463.25,2022 L1463.25,1894.0 L1446.25,1894.0" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1313.125,1929 C1313.125,1941 1240.625,1937 1240.625,1951 L1240.625,2036 L1330.125,2036 L1330.125,2052" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1276.875" y="1947" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
+<path d="M1330.125,2139 C1330.125,2161.0 1298.125,2161.0 1298.125,2183" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1314.125" y="2157" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
+<path d="M1298.125,2218 C1298.125,2240.0 1330.125,2240.0 1330.125,2262" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1330.125,2139 C1330.125,2151 1417.625,2147 1417.625,2161 L1417.625,2246 L1330.125,2246 L1330.125,2262" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1373.875" y="2157" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
+<path d="M1330.125,2297 C1330.125,2319.0 1313.125,2319.0 1313.125,2341" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1313.125,2394 C1313.125,2416.0 1345.125,2416.0 1345.125,2438" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1329.125" y="2412" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
+<path d="M1345.125,2473 L1345.125,2487 L1485.75,2487 L1485.75,2367.5 L1468.75,2367.5" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1313.125,2394 C1313.125,2406 1218.125,2402 1218.125,2416 L1218.125,2501 L1330.125,2501 L1330.125,2517" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1265.625" y="2412" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
+<path d="M1330.125,2552 L1330.125,2566 L1519.75,2566 L1519.75,1630.5 L1408.75,1630.5" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1298.125,1657 C1298.125,1669 1105.5,1665 1105.5,1679 L1105.5,2580 L1315.125,2580 L1315.125,2596" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1201.8125" y="1675" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">no</text>
+<path d="M1315.125,2666 C1315.125,2688.0 1223.875,2688.0 1223.875,2710" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1269.5" y="2684" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">data</text>
+<path d="M1315.125,2666 C1315.125,2688.0 1387.625,2688.0 1387.625,2710" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1351.375" y="2684" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">engineering</text>
+<path d="M1223.875,2745 L1223.875,2759 L1553.75,2759 L1553.75,1525.0 L1427.5,1525.0" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1387.625,2745 L1387.625,2759 L1553.75,2759 L1553.75,1525.0 L1427.5,1525.0" fill="none" stroke="#555" marker-end="url(#arrow)"/>
+<path d="M1283.125,1560 C1283.125,1572 1041.5,1568 1041.5,1582 L1041.5,2789 L1300.125,2789 L1300.125,2805" fill="none" stroke="#555" marker-end="url(#arrow)"/><text x="1162.3125" y="1578" text-anchor="middle" fill="#555" stroke="white" stroke-width="4" paint-order="stroke">yes</text>
 <rect x="82.25" y="80.0" width="67.5" height="35" rx="17.5" fill="#e3f4e8" stroke="#3b7d4f"/><text x="116.0" y="101.5" text-anchor="middle" fill="#222">start</text>
 <rect x="56.0" y="159.0" width="120.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="116.0" y="180.5" text-anchor="middle" fill="#222">create-skill</text>
 <rect x="89.75" y="238.0" width="52.5" height="35" rx="17.5" fill="#e3f4e8" stroke="#3b7d4f"/><text x="116.0" y="259.5" text-anchor="middle" fill="#222">end</text>
@@ -109,16 +109,16 @@
 <polygon points="1298.125,1604.0 1408.75,1630.5 1298.125,1657.0 1187.5,1630.5" fill="#fff4d6" stroke="#b8860b"/><text x="1298.125" y="1634.5" text-anchor="middle" fill="#222">next requirement?</text>
 <rect x="1228.875" y="1701.0" width="202.5" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1330.125" y="1722.5" text-anchor="middle" fill="#222">specifying-requirements</text>
 <rect x="1228.875" y="1780.0" width="202.5" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1330.125" y="1801.5" text-anchor="middle" fill="#222">test-driven-development</text>
-<polygon points="1313.125,1859.0 1435.0,1885.5 1313.125,1912.0 1191.25,1885.5" fill="#fff4d6" stroke="#b8860b"/><text x="1313.125" y="1889.5" text-anchor="middle" fill="#222">the new test passes</text>
-<rect x="1292.625" y="1956.0" width="105.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1345.125" y="1977.5" text-anchor="middle" fill="#222">write-code</text>
-<polygon points="1330.125,2035.0 1491.375,2078.5 1330.125,2122.0 1168.875,2078.5" fill="#fff4d6" stroke="#b8860b"/><text x="1330.125" y="2065.5" text-anchor="middle" fill="#222">the new code has a</text><text x="1330.125" y="2082.5" text-anchor="middle" fill="#222">try/except or an edge-case</text><text x="1330.125" y="2099.5" text-anchor="middle" fill="#222">branch</text>
-<rect x="1230.625" y="2166.0" width="135.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1298.125" y="2187.5" text-anchor="middle" fill="#222">error-handling</text>
-<rect x="1255.125" y="2245.0" width="150.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1330.125" y="2266.5" text-anchor="middle" fill="#222">refactoring-code</text>
-<polygon points="1313.125,2324.0 1468.75,2350.5 1313.125,2377.0 1157.5,2350.5" fill="#fff4d6" stroke="#b8860b"/><text x="1313.125" y="2354.5" text-anchor="middle" fill="#222">the pre-commit hooks pass</text>
-<rect x="1270.125" y="2421.0" width="150.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1345.125" y="2442.5" text-anchor="middle" fill="#222">pre-commit-hooks</text>
-<rect x="1240.125" y="2500.0" width="180.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1330.125" y="2521.5" text-anchor="middle" fill="#222">write-commit-message</text>
-<polygon points="1315.125,2579.0 1476.375,2614.0 1315.125,2649.0 1153.875,2614.0" fill="#fff4d6" stroke="#b8860b"/><text x="1315.125" y="2609.5" text-anchor="middle" fill="#222">Is this an engineering</text><text x="1315.125" y="2626.5" text-anchor="middle" fill="#222">feature or a data feature?</text>
-<rect x="1171.375" y="2693.0" width="105.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1223.875" y="2714.5" text-anchor="middle" fill="#222">evaluation</text>
-<rect x="1316.375" y="2693.0" width="142.5" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1387.625" y="2714.5" text-anchor="middle" fill="#222">acceptance-test</text>
-<rect x="1273.875" y="2788.0" width="52.5" height="35" rx="17.5" fill="#e3f4e8" stroke="#3b7d4f"/><text x="1300.125" y="2809.5" text-anchor="middle" fill="#222">end</text>
+<polygon points="1313.125,1859.0 1446.25,1894.0 1313.125,1929.0 1180.0,1894.0" fill="#fff4d6" stroke="#b8860b"/><text x="1313.125" y="1889.5" text-anchor="middle" fill="#222">the new proof or test</text><text x="1313.125" y="1906.5" text-anchor="middle" fill="#222">passes</text>
+<rect x="1292.625" y="1973.0" width="105.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1345.125" y="1994.5" text-anchor="middle" fill="#222">write-code</text>
+<polygon points="1330.125,2052.0 1491.375,2095.5 1330.125,2139.0 1168.875,2095.5" fill="#fff4d6" stroke="#b8860b"/><text x="1330.125" y="2082.5" text-anchor="middle" fill="#222">the new code has a</text><text x="1330.125" y="2099.5" text-anchor="middle" fill="#222">try/except or an edge-case</text><text x="1330.125" y="2116.5" text-anchor="middle" fill="#222">branch</text>
+<rect x="1230.625" y="2183.0" width="135.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1298.125" y="2204.5" text-anchor="middle" fill="#222">error-handling</text>
+<rect x="1255.125" y="2262.0" width="150.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1330.125" y="2283.5" text-anchor="middle" fill="#222">refactoring-code</text>
+<polygon points="1313.125,2341.0 1468.75,2367.5 1313.125,2394.0 1157.5,2367.5" fill="#fff4d6" stroke="#b8860b"/><text x="1313.125" y="2371.5" text-anchor="middle" fill="#222">the pre-commit hooks pass</text>
+<rect x="1270.125" y="2438.0" width="150.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1345.125" y="2459.5" text-anchor="middle" fill="#222">pre-commit-hooks</text>
+<rect x="1240.125" y="2517.0" width="180.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1330.125" y="2538.5" text-anchor="middle" fill="#222">write-commit-message</text>
+<polygon points="1315.125,2596.0 1476.375,2631.0 1315.125,2666.0 1153.875,2631.0" fill="#fff4d6" stroke="#b8860b"/><text x="1315.125" y="2626.5" text-anchor="middle" fill="#222">Is this an engineering</text><text x="1315.125" y="2643.5" text-anchor="middle" fill="#222">feature or a data feature?</text>
+<rect x="1171.375" y="2710.0" width="105.0" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1223.875" y="2731.5" text-anchor="middle" fill="#222">evaluation</text>
+<rect x="1316.375" y="2710.0" width="142.5" height="35" rx="6" fill="#e8f0fe" stroke="#4a6fa5"/><text x="1387.625" y="2731.5" text-anchor="middle" fill="#222">acceptance-test</text>
+<rect x="1273.875" y="2805.0" width="52.5" height="35" rx="17.5" fill="#e3f4e8" stroke="#3b7d4f"/><text x="1300.125" y="2826.5" text-anchor="middle" fill="#222">end</text>
 </svg>

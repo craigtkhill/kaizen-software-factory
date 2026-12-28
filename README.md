@@ -21,7 +21,7 @@ The `sdd` skill has four separate modes:
 - **Skill**: create or change a skill.
 - **Update**: pull the new factory skills, then backfill or refactor the project to follow every rule that changed.
 - **Prototype**: quick code to try an idea. The agent checks each example by hand.
-- **Development**: a full feature. Each example becomes a test.
+- **Development**: a full feature. Each example becomes a proof, or a test when a proof does not fit.
 
 Each mode with requirements has two loops:
 

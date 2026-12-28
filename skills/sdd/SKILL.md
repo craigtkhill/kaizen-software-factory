@@ -23,7 +23,7 @@ Ask every `ask_user` in `workflow.py` before the first `run_skill`, on every pat
      then: the expected result
      ```
 
-   - In development, each confirmed example becomes a test, with the same values. In a prototype, the agent checks each example by hand. If the example is wrong or cannot be checked, go back to the user instead of changing it.
+   - In development, each confirmed example becomes a proof, or a test when a proof does not fit, with the same values. In a prototype, the agent checks each example by hand. If the example is wrong or cannot be checked, go back to the user instead of changing it.
 
 - Never ask for the change type. Assign the right one to each requirement yourself, and use it for the commit of that requirement.
 - No `run_skill` runs until both steps are done.

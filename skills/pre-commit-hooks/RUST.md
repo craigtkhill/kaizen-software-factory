@@ -78,14 +78,27 @@ exit $failed
 
 ## Pre-Push Hooks
 
+### cargo-verus
+
+Checks every proof and rejects `assume` and `admit`.
+
+```yaml
+- id: cargo-verus
+  name: cargo verus
+  entry: cargo verus focus -- --no-cheating
+  language: system
+  pass_filenames: false
+  stages: [pre-push]
+```
+
 ### cargo-nextest
 
-Runs the full test suite before pushing.
+Runs the full test suite before pushing. `--no-tests=pass` allows a crate that has only proofs.
 
 ```yaml
 - id: cargo-nextest
   name: cargo nextest
-  entry: cargo nextest run
+  entry: cargo nextest run --no-tests=pass
   language: system
   pass_filenames: false
   stages: [pre-push]
@@ -119,7 +132,7 @@ Checks dependency licenses, bans, and advisories.
 
 ### cargo-llvm-cov
 
-Enforces a minimum line coverage threshold.
+Enforces a minimum line coverage threshold. Coverage does not count proofs, so set the threshold for the code without a proof.
 
 ```yaml
 - id: cargo-llvm-cov
