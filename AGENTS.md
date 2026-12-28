@@ -74,3 +74,13 @@ Every commit bumps `version` in `.claude-plugin/plugin.json` and `.claude-plugin
 - Breaking change (`!` or `BREAKING CHANGE`): bump major, e.g. `1.4.1` → `2.0.0`
 - `feat`: bump minor, e.g. `1.3.0` → `1.4.0`
 - Any other type: bump patch, e.g. `1.4.0` → `1.4.1`
+
+## Finishing a Change
+
+When a requested change is complete and its checks pass, do these steps without waiting for a separate request:
+
+1. Commit with the version bump, and push to `main`
+2. Update the local plugin: `claude plugin marketplace update kaizen-software-factory`, then `claude plugin update kaizen-software-factory@kaizen-software-factory`
+3. Confirm the installed version, and tell the user to restart Claude Code
+
+Stop if a check or a hook fails. Ask before a force push, a history rewrite, or a deletion.
