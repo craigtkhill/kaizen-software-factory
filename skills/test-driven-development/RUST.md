@@ -7,7 +7,7 @@ Rust-specific patterns and conventions for Test-Driven Development.
 ## Test File Location
 
 ### Unit Tests
-Unit tests go in a `#[cfg(test)] mod tests` module at the bottom of the file they test. Write them first, but keep the implementation at the top of the file.
+Unit tests go in a `#[cfg(test)] mod tests` module in the same file as the code they test.
 
 ```rust
 // src/feature/models.rs
@@ -38,7 +38,7 @@ mod tests {
 src/
   feature/
     mod.rs          # Feature module exports
-    models.rs       # //! feature story, implementation, then tests
+    models.rs       # //! feature story, implementation and tests
 ```
 
 ### Integration Tests

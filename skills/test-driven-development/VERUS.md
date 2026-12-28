@@ -18,7 +18,7 @@ Each requirement has a proof or a test, not both.
 
 ## Structure
 
-- Put the proofs in a `mod proofs` module after the implementation, in the same file. `mod tests` goes last
+- Put the proofs in a `mod proofs` module, in the same file as the code
 - The contract (`requires`, `ensures`) goes on the function and covers every input
 - Each requirement is one `proof_should_{expected_behavior}` function. It calls the real function and asserts the result
 - A confirmed example is a proof with the exact values of the example. It fails when the contract is too weak

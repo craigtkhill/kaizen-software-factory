@@ -22,7 +22,7 @@ Every requirement starts as an ignored test stub. The `test-driven-development` 
 
 **Specifications live close to the code** following the principle of locality of behavior:
 
-- Location: In the same file as the code it specifies, in the test module at the bottom of the file
+- Location: In the same file as the code it specifies, in the test module
 - One feature = one test module
 - End-to-end scenarios live in `tests/{feature}_scenarios.rs` (see the `acceptance-test` skill)
 
