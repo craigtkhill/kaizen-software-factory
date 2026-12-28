@@ -18,7 +18,7 @@ Each requirement has a proof or a test, not both.
 
 ## Structure
 
-- Put the proofs ABOVE the implementation, in the same file
+- Put the proofs in a `mod proofs` module after the implementation, in the same file. `mod tests` goes last
 - The contract (`requires`, `ensures`) goes on the function and covers every input
 - Each requirement is one `proof_should_{expected_behavior}` function. It calls the real function and asserts the result
 - A confirmed example is a proof with the exact values of the example. It fails when the contract is too weak
@@ -26,6 +26,15 @@ Each requirement has a proof or a test, not both.
 
 ```rust
 use vstd::prelude::*;
+
+verus! {
+    pub fn discounted_price(price: u64, discount: u64) -> (result: u64)
+        ensures
+            result == if discount > price { 0 } else { price - discount },
+    {
+        price.saturating_sub(discount)
+    }
+}
 
 #[allow(dead_code, unused_variables)]
 mod proofs {
@@ -43,15 +52,6 @@ mod proofs {
             let result = discounted_price(price, discount);
             assert(result == 0);
         }
-    }
-}
-
-verus! {
-    pub fn discounted_price(price: u64, discount: u64) -> (result: u64)
-        ensures
-            result == if discount > price { 0 } else { price - discount },
-    {
-        price.saturating_sub(discount)
     }
 }
 ```

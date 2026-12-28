@@ -7,29 +7,11 @@ Rust-specific patterns and conventions for Test-Driven Development.
 ## Test File Location
 
 ### Unit Tests
-**CRITICAL**: Unit tests MUST be in the same file as the implementation code.
-
-**CRITICAL**: Unit tests MUST be placed ABOVE the implementation code in the file.
+Unit tests go in a `#[cfg(test)] mod tests` module at the bottom of the file they test. Write them first, but keep the implementation at the top of the file.
 
 ```rust
 // src/feature/models.rs
 
-// ============================================
-// TESTS
-// ============================================
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_should_do_something() {
-        // Test implementation
-    }
-}
-
-// ============================================
-// IMPLEMENTATION
-// ============================================
 pub struct Model {
     data: Vec<String>,
 }
@@ -39,6 +21,16 @@ impl Model {
         // Implementation
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_should_do_something() {
+        // Test implementation
+    }
+}
 ```
 
 **File structure:**
@@ -46,7 +38,7 @@ impl Model {
 src/
   feature/
     mod.rs          # Feature module exports
-    models.rs       # //! feature story, tests ABOVE implementation
+    models.rs       # //! feature story, implementation, then tests
 ```
 
 ### Integration Tests
@@ -207,84 +199,6 @@ Nextest does not run doctests. Run them separately:
 ```bash
 cargo test --doc
 ```
-
-## Test Organization Patterns
-
-### Standard Pattern: Tests Above Implementation
-**CRITICAL**: Tests MUST be placed ABOVE implementation in the same file.
-
-**For files with structs, enums, and impl blocks, the order MUST be:**
-1. Imports
-2. Tests (#[cfg(test)] mod tests { ... })
-3. Type definitions (structs, enums - declarations only)
-4. Implementation (impl blocks, Default implementations, methods)
-5. Public functions
-
-**Rationale:**
-- Tests define the API contract first (TDD principle)
-- You see what needs to be implemented before writing it
-- Tests use `use super::*;` to access types defined later in file
-- Rust resolves all definitions in module scope, so this works perfectly
-
-```rust
-// src/feature/models.rs
-
-// 1. Imports
-use anyhow::Result;
-use std::path::Path;
-
-// 2. TESTS (FIRST!)
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_should_validate_input() {
-        // Given
-        let input = vec!["test".to_string()];
-
-        // When
-        let result = Model::new(input);
-
-        // Then
-        assert!(result.is_err());
-    }
-}
-
-// 3. Type Definitions
-pub struct Model {
-    field: String,
-}
-
-pub enum Status {
-    Active,
-    Inactive,
-}
-
-// 4. Implementations
-impl Model {
-    pub fn new(field: String) -> Result<Self, String> {
-        // implementation
-    }
-}
-
-impl Default for Status {
-    fn default() -> Self {
-        Self::Active
-    }
-}
-
-// 5. Public Functions
-pub fn process_model(model: Model) -> Result<()> {
-    // implementation
-}
-```
-
-**Why tests go above implementation:**
-- Tests define the interface first (TDD principle)
-- Write tests before writing implementation
-- Tests document expected behavior at the top
-- Implementation follows the contract defined by tests
 
 ## One Assert Per Test Examples
 

@@ -30,52 +30,6 @@ Runs the Rust linter and fails on any warnings.
   types: [rust]
 ```
 
-### tests-above-impl
-
-Enforces that `#[cfg(test)]` modules appear before any `pub fn` / `pub async fn` in every staged Rust source file. Reinforces test-first development by keeping tests visible at the top of the file.
-
-```yaml
-- id: tests-above-impl
-  name: tests above impl
-  entry: scripts/check-tests-above-impl.sh
-  language: script
-  types: [rust]
-  exclude: ^target/
-```
-
-#### Hook Script
-
-Save as `scripts/check-tests-above-impl.sh`:
-
-```bash
-#!/usr/bin/env bash
-# Enforce that #[cfg(test)] modules appear before any pub fn / pub async fn
-# in every staged Rust source file.
-set -euo pipefail
-
-failed=0
-
-for file in "$@"; do
-    [[ "$file" == *.rs ]] || continue
-
-    test_line=$(grep -n '#\[cfg(test)\]' "$file" 2>/dev/null | head -1 | cut -d: -f1 || true)
-    impl_line=$(grep -n '^\s*pub\(\(super\)\|(crate)\)\?\s\+\(async\s\+\)\?fn ' "$file" 2>/dev/null | head -1 | cut -d: -f1 || true)
-
-    # No test module at all — skip (not every file needs tests)
-    [[ -z "$test_line" ]] && continue
-
-    # Has tests but no pub fn — fine
-    [[ -z "$impl_line" ]] && continue
-
-    if (( impl_line < test_line )); then
-        echo "FAIL $file: pub fn at line $impl_line appears before #[cfg(test)] at line $test_line"
-        failed=1
-    fi
-done
-
-exit $failed
-```
-
 ## Pre-Push Hooks
 
 ### cargo-verus
