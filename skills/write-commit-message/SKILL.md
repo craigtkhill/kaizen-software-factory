@@ -61,7 +61,7 @@ Do NOT include AI attribution, co-authored-by lines, or any other footers.
 1. All tests pass (GREEN)
 2. Pre-commit hooks pass — run `prek run --all-files` and fix every issue
 3. Check for remote updates: `git fetch`
-4. Review your changes: `git status` and `git diff`
+4. Review your changes: `git status` and `git diff`. The `refactoring-code` skill is done, and the diff adds no comments except those that a skill requires
 5. Stage relevant files: `git add <files>`
 6. Write clear commit message
 

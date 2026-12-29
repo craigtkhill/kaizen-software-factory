@@ -25,6 +25,7 @@ Then run ALL proofs and ALL tests in the project to verify nothing broke.
 - Don't add features not yet tested
 - Don't over-engineer solutions
 - Prefer simple over clever
+- Do not write comments, including `///` doc comments. Write only the comments that a skill requires
 - Reuse existing infrastructure where possible
 - For web development, use Google's `modern-web-guidance` skill (install: `npx modern-web-guidance@latest install`).
 

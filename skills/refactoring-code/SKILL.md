@@ -83,7 +83,7 @@ These balance against locality of behavior: split by concern, but keep code that
 
 ### 5. Strip AI-Added Comments
 
-Remove any comment that an AI agent added, unless one of these is true:
+Remove any comment that an AI agent added, unless a skill requires it or one of these is true:
 
 - The comment was already in the file before the AI agent's changes.
 - The comment is an edit to a comment that was already there (an update, not a new comment).
