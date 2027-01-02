@@ -15,7 +15,7 @@ Use the conventional commits style:
 <type>[optional scope]: <description>
 ```
 
-**CRITICAL: Single-line only. Never add a body or footer.** The code and spec speak for themselves.
+Write one line only, with no body and no footer. Do not add AI attribution or co-authored-by lines. The code and spec speak for themselves.
 
 ### Commit Types
 
@@ -48,15 +48,9 @@ Indicate breaking changes with `!` after type/scope:
 - Keep under 72 characters
 - Be specific and descriptive
 
-## No Body, No Footer
-
-**Never add a commit body or footer.** Every commit must be a single line only.
-
-Do NOT include AI attribution, co-authored-by lines, or any other footers.
-
 ## Before Committing
 
-**CRITICAL — all of the following MUST be true before committing:**
+Do all of these before you commit:
 
 1. All tests pass (GREEN)
 2. Pre-commit hooks pass — run `prek run --all-files` and fix every issue
@@ -64,10 +58,6 @@ Do NOT include AI attribution, co-authored-by lines, or any other footers.
 4. Review your changes: `git status` and `git diff`. The `refactoring-code` skill is done, and the diff adds no comments except those that a skill requires
 5. Stage relevant files: `git add <files>`
 6. Write clear commit message
-
-❌ **NEVER commit with failing tests**
-❌ **NEVER commit without running pre-commit hooks**
-❌ **NEVER commit half-finished work**
 
 ## When to Commit
 

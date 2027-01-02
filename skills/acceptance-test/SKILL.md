@@ -14,13 +14,13 @@ Write acceptance tests when the feature requires end-to-end testing across multi
 - Testing complete user workflows that involve external APIs, databases, or services
 - Verifying business requirements are satisfied across module boundaries
 - Testing features that span multiple units within the feature
-- When a test requires mocking dependencies, it should be an acceptance test
+- When a unit test would need a mock: write an acceptance test with the real implementation instead
 
 If the feature only involves isolated logic within a single module, use unit tests instead.
 
 ## Scenarios
 
-Scenarios are acceptance tests in `tests/{feature}_scenarios.rs`. Only add them when the feature requires end-to-end testing with other modules. Ask the user if scenarios apply before adding them.
+Scenarios are acceptance tests in `tests/{feature}_scenarios.rs`. Only add them when the feature requires end-to-end testing with other modules.
 
 ```rust
 /// Scenario: Descriptive scenario name

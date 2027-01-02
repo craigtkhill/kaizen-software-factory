@@ -8,11 +8,11 @@ description: Use when specifying a feature or adding requirements. Defines requi
 This skill defines how to write specifications that follow the project's conventions.
 **The proofs and tests are the spec.** There is no separate spec file. A requirement is the name of a proof or a test.
 Every requirement starts as an ignored test stub. The `test-driven-development` skill then replaces the stub with a proof, or with a test when a proof does not fit.
-**CRITICAL:** Stick to the Domain Specific Language in this document. Do not add your own extra keys or structure.
+Stick to the Domain Specific Language in this document. Do not add your own extra keys or structure.
 
 ## Before Writing a Spec
 
-**CRITICAL — before adding any requirements:**
+**Before adding any requirements:**
 
 1. **Check for conflicting specs** — read the existing proofs and tests in the same feature area to avoid overlap
 2. **Check for duplicated requirements** — if a proof or a test already covers the behavior (even worded differently), do not add another
@@ -88,23 +88,23 @@ List the backlog with `cargo nextest run --run-ignored ignored-only`.
 - One requirement per test
 - Add a `///` line above a test only when its name is not enough
 
-**CRITICAL - Atomic Requirements:**
+**Atomic Requirements:**
 - Each requirement must test ONE specific thing
 - If a requirement has "and" or lists multiple attributes, split it into separate requirements
 - Each requirement is one test
 
-**CRITICAL - User-Facing Requirements Only:**
+**User-Facing Requirements Only:**
 - Requirements must describe FEATURES from the user's perspective
 - Each requirement should be stated ONLY ONCE in the tests
 - DO NOT create separate requirements for implementation details
 
-**CRITICAL - No Implementation Details in Requirements:**
+**No Implementation Details in Requirements:**
 - Requirements must describe WHAT the system does, never HOW it does it
 - DO NOT name specific libraries, frameworks, or tools in requirements
 - Library/tool choices belong in the `solutions` list, not in test names
 - A requirement should remain valid even if the underlying implementation is swapped
 
-**CRITICAL - Do Not Duplicate Existing Functionality:**
+**Do Not Duplicate Existing Functionality:**
 - Before writing any requirement, check whether the behavior is already implemented and tested in an existing module
 - If the feature reuses existing infrastructure do NOT add requirements for that infrastructure
 - Only specify behavior that is NEW to this feature
@@ -138,7 +138,7 @@ fn test_should_expected_behavior() {
 
 **Use the `acceptance-test` skill for writing scenarios and acceptance tests.**
 
-Scenarios are only needed when the feature requires end-to-end testing across multiple modules. Ask the user if scenarios apply before adding them.
+Scenarios are only needed when the feature requires end-to-end testing across multiple modules.
 
 ## Integration with SDD Workflow
 

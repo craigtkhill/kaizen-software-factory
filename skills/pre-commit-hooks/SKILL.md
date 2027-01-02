@@ -41,12 +41,6 @@ Always run `prek run --all-files` after implementing code and before committing,
 On a fresh checkout, install the git hooks with:
 
 ```sh
-just setup
-```
-
-Which runs:
-
-```sh
 prek install
 prek install --hook-type commit-msg
 prek install --hook-type pre-push
@@ -54,7 +48,7 @@ prek install --hook-type pre-push
 
 ## Language-Specific Hooks
 
-- Rust: See [RUST.md](RUST.md) for Rust-specific hooks including test-first ordering enforcement
+- Rust: See [RUST.md](RUST.md) for Rust-specific hooks
 
 ## Hook Stages
 

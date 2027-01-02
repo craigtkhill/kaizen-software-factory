@@ -19,7 +19,7 @@ description: Use when adding project dependencies. Defines dependency management
 ## Universal Rules
 
 ### ✅ DO:
-- Add the dependency name without a version to the dependency file
+- Add the dependency name without a version to the dependency file, or with `"*"` where the file needs a value (`Cargo.toml`, `package.json`)
 - Run the package manager to resolve and install
 - Read the resolved version from the install output or lock file
 - Update the dependency file to pin the exact resolved version
@@ -28,12 +28,12 @@ description: Use when adding project dependencies. Defines dependency management
 
 ### ❌ DON'T:
 - Guess version numbers before running the resolver
-- Use loose ranges (`>=`, `~=`, `^`) — pin exactly what was resolved
+- Use loose ranges (`>=`, `~=`, `^`) — pin exactly what was resolved. A `"*"` is only for the resolution step
 - Skip the resolution step and manually look up versions
 
 ## Workflow
 
-1. **Add dependency name** (no version) to the dependency file
+1. **Add dependency name** (no version, or `"*"`) to the dependency file
 2. **Run the package manager** to resolve and install
 3. **Read the resolved version** from the install output
 4. **Update the dependency file** with the exact resolved version

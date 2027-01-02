@@ -93,8 +93,7 @@ src/
 2. Move ONE logical group
 3. Update imports/exports
 4. Run all tests
-5. Commit working code
-6. Repeat for next group
+5. Repeat for next group
 
 **Do NOT:**
 - Move everything at once
@@ -121,32 +120,6 @@ src/
 - Remove unused imports
 - Check code formatting
 - Verify no warnings
-
-## Best Practices
-
-### Keep Related Code Together
-- Split at natural boundaries
-- Don't split just for line count
-- Code that changes together stays together
-- Balance cohesion vs. file size
-
-### Gradual Refactoring
-- Small, incremental changes
-- Test after each step
-- Commit frequently
-- Can pause and resume safely
-
-### Clear Boundaries
-- One clear purpose per file
-- Minimal dependencies between files
-- Clear public vs. private separation
-- Logical organization that others understand
-
-### Consistent Naming
-- File names match contents
-- Directory structure reflects architecture
-- Follow language conventions
-- Use descriptive names
 
 ## Module Size Guidelines
 

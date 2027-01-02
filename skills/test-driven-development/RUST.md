@@ -64,34 +64,7 @@ Use Rust's built-in **test framework** with the following conventions:
 
 ### Test Module Organization
 
-Organize tests by feature area using modules:
-
-```rust
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // Validation tests
-    mod validation {
-        use super::*;
-
-        #[test]
-        fn test_should_validate_required_field() {
-            // Test implementation
-        }
-    }
-
-    // Business logic tests
-    mod business_logic {
-        use super::*;
-
-        #[test]
-        fn test_should_process_data() {
-            // Test implementation
-        }
-    }
-}
-```
+Keep the tests of a feature as a flat list in one `mod tests`, as the `specifying-requirements` skill defines.
 
 ### Test Naming Convention
 
@@ -119,7 +92,7 @@ fn test_should_{expected_behavior}() {
 - DO NOT add extra details or descriptions after these labels
 - The code itself should be self-documenting
 
-**CRITICAL: One Assert Per Test**
+**One Assert Per Test**
 
 Each test must have exactly ONE assertion. This ensures:
 - Clear test failure messages
@@ -130,7 +103,7 @@ Each test must have exactly ONE assertion. This ensures:
 
 **Exception: Multiple assertions only when:**
 - Testing intrinsically coupled behavior that cannot logically be separated
-  - Every effort must be made to decouple it first however.
+  - Split the behavior first. Use this exception only when the split is not possible.
 - The assertions verify different aspects of a single, indivisible outcome
 
 **Example of acceptable multiple assertions:**

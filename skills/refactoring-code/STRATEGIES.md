@@ -42,8 +42,8 @@
 ## Anti-Patterns
 
 ### Premature Abstraction
-**Problem:** Creating abstractions before the pattern is understood
-**Solution:** Follow "rule of three" — wait until duplication appears 3 times
+**Problem:** Creating abstractions for logic that exists in only one place
+**Solution:** Extract at the second copy, not before
 
 ### Over-Engineering
 **Problem:** Creating overly complex abstractions for simple duplication

@@ -44,7 +44,7 @@ Write the test(s) before the implementation. Go straight to GREEN.
 
 ### 3. VERIFY: Run ALL Tests
 
-**CRITICAL**: After tests pass, run ALL tests to ensure nothing broke.
+After tests pass, run ALL tests to ensure nothing broke.
 
 **Key principle**: Never break existing functionality.
 
@@ -141,8 +141,8 @@ Each test should have:
 
 TDD is **STEP 2** of the spec-driven development workflow:
 
-1. Write Spec (use `spec` skill)
-2. **Write Tests** ← (use this `tdd` skill)
+1. Write Spec (use the `specifying-requirements` skill)
+2. **Write Tests** ← (this skill)
 3. Implement Code (use the `write-code` skill)
 
 When writing tests:
@@ -167,13 +167,12 @@ When writing tests:
 Use this checklist for your TDD workflow **in this exact order**:
 
 1. [ ] Tests written with clear names and documentation
-2. [ ] Each test started from an ignored requirement stub
+2. [ ] Each test started from an ignored requirement stub, with `#[ignore]` removed when the test was written
 3. [ ] Minimal implementation written (ONLY after the tests)
 4. [ ] Tests run and PASSED (GREEN) ✓
 5. [ ] ALL tests run and PASSED (VERIFY) ✓
-6. [ ] `#[ignore]` removed from the tests now passing
-7. [ ] Code refactored if needed (optional)
-8. [ ] ALL tests still pass after refactoring
-9. [ ] No broken tests
-10. [ ] Ready to continue
+6. [ ] Code refactored if needed (optional)
+7. [ ] ALL tests still pass after refactoring
+8. [ ] No broken tests
+9. [ ] Ready to continue
 

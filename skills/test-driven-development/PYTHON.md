@@ -42,7 +42,7 @@ def test_should_{expected_behavior}(self) -> None:
     # Then - ONE assertion only
 ```
 
-**CRITICAL: One Assert Per Test**
+**One Assert Per Test**
 
 Each test must have exactly ONE assertion. This ensures:
 - Clear test failure messages
@@ -53,7 +53,7 @@ Each test must have exactly ONE assertion. This ensures:
 
 **Exception: Multiple assertions only when:**
 - Testing intrinsically coupled behavior that cannot logically be separated
-  - Every effort must be made to decouple it first however.
+  - Split the behavior first. Use this exception only when the split is not possible.
 - The assertions verify different aspects of a single, indivisible outcome
 
 **Example of acceptable multiple assertions:**
@@ -119,7 +119,7 @@ def test_should_have_minimum_value_1(self) -> None:
 def test_should_have_maximum_value_8(self) -> None:
     assert Model.model_fields['count'].le == 8
 
-# ✗ Avoid - multiple assertions (unless performance critical)
+# ✗ Avoid - multiple assertions (unless intrinsically coupled)
 def test_count_constraints(self) -> None:
     assert Model.model_fields['count'].ge == 1
     assert Model.model_fields['count'].le == 8

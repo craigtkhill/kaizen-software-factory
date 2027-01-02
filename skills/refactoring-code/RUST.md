@@ -2,14 +2,6 @@
 
 Rust-specific guidelines for organizing files and modules.
 
-## Rust Module System Basics
-
-**Key concepts:**
-- Each file or directory is a module
-- `mod.rs` or `lib.rs` are module entry points
-- `pub` controls visibility
-- `pub use` creates convenience re-exports
-
 ## Rust Module Organization
 
 ### Single File Module
@@ -111,40 +103,6 @@ cargo nextest run
 cargo clippy
 cargo build
 ```
-
-## Visibility Control
-
-### Public Module, Public Items
-```rust
-// mod.rs
-pub mod models;  // Module is public
-
-// models.rs
-pub struct Model { }  // Item is public
-```
-**Result**: `crate::feature::models::Model` accessible
-
-### Public Module, Re-exported
-```rust
-// mod.rs
-pub mod models;
-pub use models::Model;  // Convenience re-export
-
-// models.rs
-pub struct Model { }
-```
-**Result**: Both `crate::feature::Model` and `crate::feature::models::Model` work
-
-### Private Module, Re-exported
-```rust
-// mod.rs
-mod models;  // Module is private
-pub use models::Model;  // But re-export the type
-
-// models.rs
-pub struct Model { }
-```
-**Result**: Only `crate::feature::Model` accessible (encapsulation)
 
 ## Common Rust Patterns
 
@@ -267,7 +225,7 @@ cargo nextest run
 cargo clippy -- -W unused_imports
 
 # Detect duplicate code
-cargo crap
+polydup src/
 ```
 
 ### Common Errors

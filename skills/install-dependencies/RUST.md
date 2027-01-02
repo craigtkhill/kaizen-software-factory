@@ -1,55 +1,48 @@
 # Rust Dependency Management
 
-## File Location
+## Workflow Example
 
-Rust dependencies are declared in `Cargo.toml`:
+Rust dependencies are declared in `Cargo.toml`.
+
+### Step 1: Add the dependency with a wildcard, then resolve to the newest version:
 
 ```toml
 [dependencies]
-package-name = "*"
+serde = "*"
 ```
 
-## ❌ WRONG - Do NOT specify versions:
-
-```toml
-[dependencies]
-serde = "1.0"           # ❌ NO!
-tokio = "1.35"          # ❌ NO!
-axum = ">=0.7.0"        # ❌ NO!
+```bash
+cargo update serde
 ```
 
-## ✅ CORRECT - Use wildcard for latest:
+### Step 2: Read the resolved version from `Cargo.lock`:
+
+```bash
+cargo tree --depth 1
+```
+
+### Step 3: Pin the exact version in Cargo.toml:
 
 ```toml
 [dependencies]
-serde = "*"             # ✅ YES!
-tokio = "*"             # ✅ YES!
-axum = "*"              # ✅ YES!
+serde = "=1.0.219"
+```
+
+Keep the `=`. Cargo reads `"1.0.219"` as a range that also allows newer `1.x` versions.
+
+### Step 4: Verify:
+
+```bash
+cargo build
 ```
 
 ### Exception: `vstd`
 
 `vstd` must match the installed Verus release, and `"*"` does not resolve. Run `cargo verus new --lib example` in a temporary folder and copy its exact `vstd` version. Change it only when you update Verus.
 
-## Package Manager Commands
+## Update Dependencies
 
-Rust uses **cargo** for dependency management:
-
-### Add a dependency:
-```bash
-# Just add the name to Cargo.toml dependencies, then:
-cargo build
-```
-
-### Update dependencies:
-```bash
-cargo update
-```
-
-### Install project:
-```bash
-cargo build
-```
+Set the version back to `"*"`, then do steps 1 to 4 again. To update every dependency, run `cargo update` without a name.
 
 ## Checking Available Features
 
@@ -57,7 +50,7 @@ Before enabling a crate feature, run `cargo info <crate-name>` to see its availa
 
 ```toml
 [dependencies]
-tokio = { version = "*", features = ["rt", "macros"] }
+tokio = { version = "=1.44.1", features = ["rt", "macros"] }
 ```
 
 ## Lock File
@@ -66,11 +59,4 @@ Rust uses `Cargo.lock` to lock resolved versions. Always commit this file after 
 
 ## Alphabetical Ordering
 
-Keep dependencies in alphabetical order for easier management:
-
-```toml
-[dependencies]
-axum = "*"
-serde = "*"
-tokio = "*"
-```
+Keep dependencies in alphabetical order for easier management.

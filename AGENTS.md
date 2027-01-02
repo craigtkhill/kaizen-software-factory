@@ -1,11 +1,11 @@
 [Skills Index]|roots: skills
-|IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any skill tasks.
+|Read the skill file before you do a task that it covers. The skills hold this project's rules, which can differ from what you already know.
 |specifying-requirements:{SKILL.md}
 |acceptance-test:{SKILL.md}
-|test-driven-development:{SKILL.md,PYTHON.md,RUST.md,VERUS.md}
+|test-driven-development:{SKILL.md,PYTHON.md,RUST.md,VERUS.md,WORKFLOW.md}
 |write-code:{SKILL.md}
 |prototyping:{SKILL.md}
-|refactoring-code:{SKILL.md,FILE-ORGANIZATION.md,RUST.md}
+|refactoring-code:{SKILL.md,FILE-ORGANIZATION.md,RUST.md,STRATEGIES.md}
 |write-commit-message:{SKILL.md}
 |install-dependencies:{SKILL.md,PYTHON.md,RUST.md,TYPESCRIPT.md}
 |update-dependencies:{SKILL.md,PYTHON.md}
@@ -15,16 +15,9 @@
 |error-handling:{SKILL.md}
 |update-factory:{SKILL.md}
 
-## 🚨 CRITICAL PRE-FLIGHT CHECK 🚨
+## Before You Write Code
 
-**BEFORE writing ANY code, making ANY edits, or implementing ANYTHING:**
-
-1. **STOP** - Do not proceed directly to implementation
-2. **CHECK** - Review the Skills Index above
-3. **MATCH** - Identify if ANY skill applies to the user's request
-4. **INVOKE** - Use the Skill tool FIRST (this is MANDATORY, not optional)
-
-**NO EXCEPTIONS**: Even with detailed plans, even with clear instructions, ALWAYS check and use skills first.
+Check the Skills Index before you write or edit code. If a skill covers the task, load it with the Skill tool and follow it, even when you already have a detailed plan.
 
 ## Overview
 

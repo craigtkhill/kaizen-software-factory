@@ -1,60 +1,51 @@
 # TypeScript/JavaScript Dependency Management
 
-## File Location
+This project uses **npm** for TypeScript/JavaScript dependency management.
 
-TypeScript/JavaScript dependencies are declared in `package.json`:
+## Workflow Example
 
-```json
-{
-  "dependencies": {
-    "package-name": "*"
-  }
-}
-```
+Dependencies are declared in `package.json`. Use the same steps for `devDependencies`.
 
-## ❌ WRONG - Do NOT specify versions:
+### Step 1: Add the dependency with a wildcard, then resolve to the newest version:
 
 ```json
 {
   "dependencies": {
-    "react": "^18.0.0",      // ❌ NO!
-    "axios": "~1.6.0",       // ❌ NO!
-    "typescript": ">=5.0.0"  // ❌ NO!
+    "react": "*"
   }
 }
 ```
 
-## ✅ CORRECT - Use wildcard or "latest":
-
-```json
-{
-  "dependencies": {
-    "react": "*",            // ✅ YES!
-    "axios": "latest",       // ✅ YES!
-    "typescript": "*"        // ✅ YES!
-  }
-}
-```
-
-## Package Manager Commands
-
-This project uses **npm** for TypeScript/JavaScript dependency management:
-
-### Add a dependency:
 ```bash
-# Just add the name to package.json dependencies, then:
+npm install
+npm update react
+```
+
+### Step 2: Read the resolved version:
+
+```bash
+npm ls --depth=0
+```
+
+### Step 3: Pin the exact version in package.json:
+
+```json
+{
+  "dependencies": {
+    "react": "19.1.0"
+  }
+}
+```
+
+### Step 4: Verify:
+
+```bash
 npm install
 ```
 
-### Update dependencies:
-```bash
-npm update
-```
+## Update Dependencies
 
-### Install project:
-```bash
-npm install
-```
+Set the version back to `"*"`, then do steps 1 to 4 again. To update every dependency, run `npm update` without a name.
 
 ## Lock File
 
@@ -62,28 +53,4 @@ npm uses `package-lock.json` to lock resolved versions. Always commit this file 
 
 ## Alphabetical Ordering
 
-Keep dependencies in alphabetical order for easier management:
-
-```json
-{
-  "dependencies": {
-    "axios": "*",
-    "react": "*",
-    "typescript": "*"
-  }
-}
-```
-
-## Dev Dependencies
-
-For development dependencies, use the same approach:
-
-```json
-{
-  "devDependencies": {
-    "jest": "*",
-    "prettier": "*",
-    "eslint": "*"
-  }
-}
-```
+Keep dependencies in alphabetical order for easier management.

@@ -41,7 +41,7 @@ Duplicated logic is not just a style concern — it is a correctness risk. When 
 - Multiple implementations of the same algorithm
 - Similar data validation or transformation logic in separate locations
 
-**Apply the rule of three:** the first occurrence is fine, the second is a warning, the third is a mandate to extract.
+**Refactor at the second copy:** the first occurrence is fine, the second is a mandate to extract.
 
 ### 3. Locality of Behavior
 
@@ -145,7 +145,6 @@ See [STRATEGIES.md](STRATEGIES.md) for the full list of strategies with When/Act
 2. **Make small, incremental changes**
    - One refactoring at a time
    - Run tests after each change
-   - Commit frequently
 
 3. **Run ALL proofs and tests after each change**
    - Ensures no regression
@@ -157,10 +156,10 @@ See [STRATEGIES.md](STRATEGIES.md) for the full list of strategies with When/Act
    - Revert and try a different approach
    - Take smaller steps if needed
 
-5. **Keep refactoring separate from feature work**
-   - Don't mix refactoring and new features in the same commit
-   - Refactoring commits must not change behavior
-   - Feature commits add new behavior
+5. **Keep refactoring a separate step from feature work**
+   - Refactor only after the feature tests are GREEN
+   - The refactor must not change behavior
+   - Commit the feature and its refactor together, in one commit for each requirement
 
 ### Phase 5: Verify and Document
 
@@ -230,7 +229,6 @@ During refactoring:
 - [ ] All tests passing before starting
 - [ ] Make one small change at a time
 - [ ] Run all tests after each change
-- [ ] Commit working changes frequently
 - [ ] Revert if tests fail
 
 After refactoring:

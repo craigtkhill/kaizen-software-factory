@@ -18,17 +18,15 @@ Decide what to update before starting:
 
 ### 1. Snapshot current state
 
-Save the current dependency file and lock file so you can rollback:
+Start from a clean working tree, so that `git checkout` can restore the dependency file and the lock file. If there are uncommitted changes, stash them:
 
 ```bash
 git stash --include-untracked -m "pre-dependency-update"
 ```
 
-Or simply rely on `git checkout` if the working tree is clean.
-
 ### 2. Unpin versions
 
-Remove version pins from the dependencies you want to update:
+Remove version pins from the dependencies you want to update, or set them to `"*"` where the file needs a value (`Cargo.toml`, `package.json`):
 
 - **Single package**: Remove the version pin from that one entry
 - **All packages**: Remove version pins from all entries
@@ -74,6 +72,16 @@ If tests fail after updating:
 4. Roll back only when no fix exists, such as an upstream bug with no workaround. Stay on the newest version that passes, and report the dependency, the version, the error and each fix you tried
 5. Ask the user before you keep a dependency on an older major version
 6. Consider updating dependencies individually to isolate the problem
+
+### 10. Restore the stashed changes
+
+If you stashed changes in step 1, restore them after the update is committed or rolled back:
+
+```bash
+git stash pop
+```
+
+If the restore gives a conflict, resolve it and keep both the new pins and the stashed work. Git keeps the stash until you drop it.
 
 ## Language-Specific Details
 

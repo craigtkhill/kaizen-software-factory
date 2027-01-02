@@ -13,51 +13,19 @@ Use this skill when:
 - Creating a NEW evaluation suite for a feature
 - Updating an EXISTING evaluation suite
 - Understanding the evaluation framework patterns
-- Writing spec.yaml, rubric.md, or evaluation files
+- Writing rubric.md or evaluation files
 
 ## Evaluation Framework Overview
 
 All evaluations in `evals/` follow a consistent structure with both **code-based** and **LLM-as-judge** validations.
 
-## spec.yaml Template
+## Requirements
 
-Use this template for all eval spec.yaml files:
+Write each requirement of the evaluation as an ignored test stub, as the `specifying-requirements` skill defines. Check each requirement in one of these ways:
 
-```yaml
-feature:
-  name: "[Feature Name] Evaluation"
-  as_a: evaluator
-  i_want: validate feature behavior
-  solutions:
-    - Ground truth validation
-    - Code-based validation
-    - LLM-as-judge validation
-
-requirements:
-  - id: REQ-EVAL-XX-001
-    eval: G
-    description: Description of ground truth requirement
-  - id: REQ-EVAL-XX-002
-    eval: C
-    description: Description of code-based requirement
-  - id: REQ-EVAL-XX-003
-    eval: L
-    description: Description of LLM-judged requirement
-  - id: REQ-EVAL-XX-004
-    eval: O
-    description: Description of planned requirement
-```
-
-**Template Rules:**
-- **Identifier Format**: `REQ-EVAL-XX-NNN`
-  - `XX` = 2-3 letter eval abbreviation (e.g., AG for action_generation, AS for action_scenarios)
-  - `NNN` = Sequential 3-digit number starting at 001
-- **Implementation Types**:
-  - `[G]` = Ground truth validation (matches expected output)
-  - `[C]` = Code-based validation (deterministic checks)
-  - `[L]` = LLM-as-judge validation (quality assessment)
-  - `[O]` = Not yet implemented (planned for future)
-- **Categories**: Group related requirements logically
+- **Ground truth**: the result matches the expected output
+- **Code-based**: deterministic checks
+- **LLM-as-judge**: a quality assessment against the rubric
 
 ## rubric.md Template
 
@@ -77,7 +45,7 @@ Use this template for all rubric.md files:
 ```
 
 **Template Rules:**
-- **Identifier Format**: `RUB-XX-NNN` (matches spec.yaml abbreviation)
+- **Identifier Format**: `RUB-XX-NNN`. `XX` is a 2-3 letter abbreviation of the evaluation, and `NNN` is a sequential number from 001
 - **Categories**: Organize criteria into logical groups
 - **Criteria**: Write concrete, objectively verifiable rules, not subjective assessments
 - **Specificity**: Reference actual values, fields, or behaviors that can be checked
