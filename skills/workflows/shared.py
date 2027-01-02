@@ -45,6 +45,16 @@ def add_example(requirement: str) -> str:
     return f"{requirement}\n\nExample:\n{example}"
 
 
+def specify_requirements() -> list[str]:
+    requirements = []
+
+    with loop("Human loop", "the human specifies what to build and how to verify it"):
+        while (requirement := ask_user("What do you want to build? Type done when finished.")) != "done":
+            requirements.append(add_example(clarify(requirement)))
+
+    return requirements
+
+
 def prepare_dependencies() -> None:
     if not check_if("all dependencies are installed"):
         run_skill("install-dependencies")
@@ -61,65 +71,22 @@ def assign_commit_type(requirement: str) -> str:
     return agent.run(f"Do not ask the user. Reply with only the conventional commit type (feat, fix, perf, refactor, test, docs, style, chore, ci, or build) for this requirement: {requirement}").strip()
 
 
-work = ask_user("Is this a skill, an update, a prototype, or development?", ["skill", "update", "prototype", "development"])
+def build_requirement(requirement: str) -> None:
+    commit_type = assign_commit_type(requirement)
 
-if work == "skill":
-    run_skill("create-skill")
-elif work == "update":
-    run_skill("update-factory")
-elif work == "prototype":
-    requirements = []
+    run_skill("specifying-requirements", requirement)
 
-    with loop("Human loop", "the human specifies what to build and how to verify it"):
-        while (requirement := ask_user("What do you want to build? Type done when finished.")) != "done":
-            requirements.append(add_example(clarify(requirement)))
+    run_skill("test-driven-development", f"Turn the example into a proof, or a test when a proof does not fit. Skip it if it exists.\n\n{requirement}")
 
-    prepare_dependencies()
+    while not check_if("the new proof or test passes"):
+        run_skill("write-code")
 
-    with loop("Agent loop", "seconds to minutes: until every example works"):
-        run_skill("prototyping")
+    if check_if("the new code has a try/except or an edge-case branch"):
+        run_skill("error-handling")
 
-        while not check_if("the prototype does what each example says, checked by hand"):
-            run_skill("write-code")
-else:
-    kind = ask_user("Is this an engineering feature or a data feature?", ["engineering", "data"])
+    run_skill("refactoring-code")
 
-    requirements = []
+    while not check_if("the pre-commit hooks pass"):
+        run_skill("pre-commit-hooks")
 
-    with loop("Human loop", "the human specifies what to build and how to verify it"):
-        while (requirement := ask_user("What do you want to build? Type done when finished.")) != "done":
-            requirements.append(add_example(clarify(requirement)))
-
-    prepare_dependencies()
-
-    with loop("Agent loop", "seconds to minutes: until the acceptance tests pass"):
-        if kind == "data":
-            run_skill("evaluation")
-        else:
-            run_skill("acceptance-test")
-
-        while not check_if("the acceptance tests or the evaluation pass"):
-            for requirement in requirements:
-                commit_type = assign_commit_type(requirement)
-
-                run_skill("specifying-requirements", requirement)
-
-                run_skill("test-driven-development", f"Turn the example into a proof, or a test when a proof does not fit. Skip it if it exists.\n\n{requirement}")
-
-                while not check_if("the new proof or test passes"):
-                    run_skill("write-code")
-
-                if check_if("the new code has a try/except or an edge-case branch"):
-                    run_skill("error-handling")
-
-                run_skill("refactoring-code")
-
-                while not check_if("the pre-commit hooks pass"):
-                    run_skill("pre-commit-hooks")
-
-                run_skill("write-commit-message", f"The commit type is {commit_type}.")
-
-            if kind == "data":
-                run_skill("evaluation")
-            else:
-                run_skill("acceptance-test")
+    run_skill("write-commit-message", f"The commit type is {commit_type}.")

@@ -150,4 +150,4 @@ This spec skill is **STEP 1** of the spec-driven development workflow:
 
 After completing the spec:
 1. Proceed to filling in the stubs using TDD. Do not wait for user approval.
-2. Follow sdd skill for remaining steps
+2. Follow the `/develop` or `/data-science` workflow for remaining steps

@@ -2,27 +2,30 @@ import importlib.util
 from pathlib import Path
 
 SKILLS = Path("skills")
-WORKFLOW = SKILLS / "sdd" / "workflow.py"
-DIAGRAM = Path("workflow.svg")
+WORKFLOWS = SKILLS / "workflows"
 
-spec = importlib.util.spec_from_file_location("create_diagram", WORKFLOW.parent / "create_diagram.py")
+spec = importlib.util.spec_from_file_location("create_diagram", Path(__file__).parent / "create_diagram.py")
 create_diagram = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(create_diagram)
 
-diagram = create_diagram.build(WORKFLOW)
-in_diagram = {node.label for node in diagram.nodes if not node.diamond and not node.terminal}
-existing = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
-skills = existing - {WORKFLOW.parent.name}
+diagrams = {path: create_diagram.build(path) for path in create_diagram.workflows(WORKFLOWS)}
+in_diagrams = {node.label for diagram in diagrams.values() for node in diagram.nodes if not node.diamond and not node.terminal}
+skills = {path.parent.name for path in SKILLS.glob("*/SKILL.md")}
 
 failed = False
-for name in sorted(skills - in_diagram):
-    print(f"FAIL {name}: skill is not in the workflow diagram")
+for name in sorted(skills - in_diagrams):
+    print(f"FAIL {name}: skill is not in a workflow diagram")
     failed = True
-for name in sorted(in_diagram - existing):
+for name in sorted(in_diagrams - skills):
     print(f"FAIL {name}: workflow calls a skill that does not exist")
     failed = True
-if DIAGRAM.read_text() != diagram.svg():
-    print(f"FAIL {DIAGRAM}: out of date, run create_diagram.py on {WORKFLOW} {DIAGRAM}")
-    failed = True
+for path, diagram in diagrams.items():
+    svg = path.with_suffix(".svg")
+    if not svg.exists() or svg.read_text() != diagram.svg():
+        print(f"FAIL {svg}: out of date, run create_diagram.py on {WORKFLOWS}")
+        failed = True
+    if not Path("commands", f"{path.stem}.md").exists() and path.stem != "skill":
+        print(f"FAIL {path}: workflow has no command")
+        failed = True
 
 raise SystemExit(failed)

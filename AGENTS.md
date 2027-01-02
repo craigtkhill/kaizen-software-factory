@@ -1,6 +1,5 @@
 [Skills Index]|roots: skills
 |IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning for any skill tasks.
-|sdd:{SKILL.md}
 |specifying-requirements:{SKILL.md}
 |acceptance-test:{SKILL.md}
 |test-driven-development:{SKILL.md,PYTHON.md,RUST.md,VERUS.md}
@@ -35,8 +34,6 @@ This repository contains reusable skills for software development workflows usin
 
 Development workflow skills are available to guide common tasks:
 
-- **`sdd`**: Use whenever the user asks for a feature, a change, a fix, or anything to build. Provides complete workflow from specification through testing to implementation.
-
 - **`specifying-requirements`**: Use when specifying a feature. Defines requirements as named, ignored Rust tests with the user story in the module doc.
 
 - **`acceptance-test`**: Use when writing acceptance tests or scenarios. Defines Given/When/Then format and acceptance test patterns.
@@ -66,6 +63,10 @@ Development workflow skills are available to guide common tasks:
 - **`update-factory`**: Use when updating kaizen-software-factory in a project that uses it. Defines how to pull the new skills, find what changed, and backfill or refactor the project to follow the new rules.
 
 - **`modern-web-guidance`** (Google, external): Use for any web development. Install with `npx modern-web-guidance@latest install`.
+
+## Commands
+
+Each file in `commands/` is a slash command that runs one workflow: `/prototype`, `/develop` (engineering), `/data-science`, `/skill`, and `/update`. The workflows, their shared rules, and their diagrams are in `skills/workflows/`. Use `/develop` whenever the user asks for a feature, a change, a fix, or anything to build, unless another command fits better. Register each command in `.claude-plugin/plugin.json`. Never name a file `commands/skill.md`: Claude Code reads it as a `SKILL.md` and hides every command.
 
 ## Versioning
 

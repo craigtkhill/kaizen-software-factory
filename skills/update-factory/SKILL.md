@@ -22,7 +22,7 @@ Update the plugin, then clone `https://github.com/craigtkhill/kaizen-software-fa
 ## 3. List the rules that changed
 
 ```bash
-git -C <clone> diff <old>..<new> -- skills/
+git -C <clone> diff <old>..<new> -- skills/ commands/
 ```
 
 Read each changed hunk. Write one line for each rule that was added or changed, with its skill name. Skip changes to wording that do not change what the project must do.
@@ -39,7 +39,7 @@ Work one rule at a time, in the agent loop:
 2. **Use the `pre-commit-hooks` skill** and run the tests. Repeat until both pass.
 3. **Use the `write-commit-message` skill.** Make one commit for each rule.
 
-If a fix needs a requirement or an example that the project does not have, ask the human for it as the `sdd` skill does: clarify the what and the why, write it as `I want X so that I can Y.`, then confirm a given/when/then example.
+If a fix needs a requirement or an example that the project does not have, ask the human for it as the `/develop` command does: clarify the what and the why, write it as `I want X so that I can Y.`, then confirm a given/when/then example.
 
 If a fix is blocked, skip it and record why.
 

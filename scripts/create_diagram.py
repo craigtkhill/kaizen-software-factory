@@ -58,7 +58,7 @@ class Columns:
 
 @dataclass(eq=False)
 class Frame:
-    """A box around one loop or one mode."""
+    """A box around one loop or one workflow."""
 
     label: str
     body: Seq
@@ -264,7 +264,7 @@ class Diagram:
         return self.questions[test.left.id], test.comparators[0].value, "otherwise"
 
     def mode(self, name: str, statements: list[ast.stmt]) -> None:
-        """One mode: its own panel, with its own start and end."""
+        """One workflow: its own panel, with its own start and end."""
         panel = Frame(name, Seq(), title=True)
         self.root.columns.append(Seq([panel]))
         start = self.add(panel.body, "start", terminal=True)
@@ -360,23 +360,23 @@ def without_yolo(test: ast.expr) -> ast.expr:
 
 
 def build(source: Path) -> Diagram:
-    """The workflow asks for a mode, then branches on it: each mode becomes its own panel."""
+    """One workflow file becomes one panel. Helpers come from shared.py in the same folder."""
     diagram = Diagram()
-    tree = ast.parse(source.read_text())
     diagram.functions = {  # helpers with steps or loops are drawn in place of their call
         s.name: s
-        for s in tree.body
+        for s in ast.parse((source.parent / "shared.py").read_text()).body
         if isinstance(s, ast.FunctionDef)
         and any(isinstance(n, ast.While) or call_name(n) in ("run_skill", "ask_user") for n in ast.walk(s))
     }
-    statements = [s for s in tree.body if not isinstance(s, (ast.Import, ast.ImportFrom, ast.FunctionDef))]
-    ask, choose = statements
-    diagram.statement(ask, [], Seq())
-    cases, _ = diagram.cases(choose)
-    for name, body in cases:
-        diagram.mode(name.capitalize(), body)
+    statements = [s for s in ast.parse(source.read_text()).body if not isinstance(s, ast.ImportFrom)]
+    diagram.mode(f"/{source.stem}", statements)
     return diagram
 
 
+def workflows(folder: Path) -> list[Path]:
+    return sorted(path for path in folder.glob("*.py") if path.name != "shared.py")
+
+
 if __name__ == "__main__":
-    Path(sys.argv[2]).write_text(build(Path(sys.argv[1])).svg())
+    for source in workflows(Path(sys.argv[1])):
+        source.with_suffix(".svg").write_text(build(source).svg())

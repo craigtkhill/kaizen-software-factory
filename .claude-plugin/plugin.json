@@ -1,9 +1,26 @@
 {
   "name": "kaizen-software-factory",
   "description": "Spec-Driven Development workflow plugin with skills for specification writing, test-driven development, and commit management",
-  "version": "1.7.5",
+  "version": "2.0.0",
   "author": {
     "name": "Craig Hill"
   },
-  "hooks": "./hooks/hooks.json"
+  "hooks": "./hooks/hooks.json",
+  "commands": {
+    "prototype": {
+      "source": "./commands/prototype.md"
+    },
+    "develop": {
+      "source": "./commands/develop.md"
+    },
+    "data-science": {
+      "source": "./commands/data-science.md"
+    },
+    "skill": {
+      "source": "./commands/skill-command.md"
+    },
+    "update": {
+      "source": "./commands/update.md"
+    }
+  }
 }
