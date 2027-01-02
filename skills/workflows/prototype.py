@@ -1,8 +1,9 @@
-from shared import check_if, loop, prepare_dependencies, run_skill, specify_requirements
+from shared import check_if, loop, run_skill, specify_requirements
 
 requirements = specify_requirements()
 
-prepare_dependencies()
+if not check_if("all dependencies are installed"):
+    run_skill("install-dependencies", "Do not commit.")
 
 with loop("Agent loop", "seconds to minutes: until every example works"):
     run_skill("prototyping")

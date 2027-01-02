@@ -22,7 +22,7 @@ Ask "What do you want to build? Type done when finished." as a plain chat messag
 
 - In `/develop` and `/data-science`, each confirmed example becomes a proof, or a test when a proof does not fit, with the same values. In `/prototype`, the agent checks each example by hand. If the example is wrong or cannot be checked, go back to the user instead of changing it.
 
-- Never ask for the change type. Assign the right one to each requirement yourself, and use it for the commit of that requirement.
+- Never ask for the change type. The `write-commit-message` skill takes it from the files that changed.
 - No `run_skill` runs until the user answers `done`.
 
 ## Yolo mode

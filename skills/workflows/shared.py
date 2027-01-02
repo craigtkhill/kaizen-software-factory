@@ -67,13 +67,7 @@ def prepare_dependencies() -> None:
         run_skill("write-commit-message")
 
 
-def assign_commit_type(requirement: str) -> str:
-    return agent.run(f"Do not ask the user. Reply with only the conventional commit type (feat, fix, perf, refactor, test, docs, style, chore, ci, or build) for this requirement: {requirement}").strip()
-
-
 def build_requirement(requirement: str) -> None:
-    commit_type = assign_commit_type(requirement)
-
     run_skill("specifying-requirements", requirement)
 
     run_skill("test-driven-development", f"Turn the example into a proof, or a test when a proof does not fit. Skip it if it exists.\n\n{requirement}")
@@ -89,4 +83,4 @@ def build_requirement(requirement: str) -> None:
     while not check_if("the pre-commit hooks pass"):
         run_skill("pre-commit-hooks")
 
-    run_skill("write-commit-message", f"The commit type is {commit_type}.")
+    run_skill("write-commit-message")
